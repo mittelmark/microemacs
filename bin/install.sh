@@ -15,7 +15,8 @@ fi
 #BASEURL=`curl -sLI https://github.com/mittelmark/microemacs/releases/latest -o /dev/null -w '%{url_effective}' | sed -E 's/tag/download/'`
 BASEURL=`curl -sLI https://github.com/mittelmark/microemacs/releases/latest  -w '%{url_effective}' | grep -E '^https' | sed -E 's/tag/download/'`
 TAG=`echo "$BASEURL" | sed -nE 's#.*/download/##p'`
-if [[ "$TAG" =~ ^me09_([0-9]{4})([0-9]{2})([0-9]{2})(-preview[0-9]+)?$ ]]; then
+if [[ "$TAG" =~ ^me09_([0-9]{4})([0-9]{2})([0-9]{2})(-preview[0-9]+)?$ ]] ||
+   [[ "$TAG" =~ ^v([0-9]{4})([0-9]{2})([0-9]{2})(-preview[0-9]+)?$ ]]; then
     YEAR="${BASH_REMATCH[1]}"
     YY="${YEAR:2:2}"
     MM="${BASH_REMATCH[2]}"
