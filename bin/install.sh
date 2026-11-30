@@ -6,6 +6,9 @@ else
     OS=`uname -o`
 fi
 MACHINE=`uname -m`
+if [ "$MACHINE" = "i386" ]; then
+    MACHINE="i686"
+fi
 OSNAME=`uname -s`
 KERNEL=`uname -r | grep -Eo '^[0-9]+'`
 if [ "`uname -s | grep -o CYGWIN`" = "CYGWIN" ] ; then
@@ -207,27 +210,48 @@ elif [ $OS = "FreeBSD" ]; then
     fi
 elif [ $RH_LIKE -eq 1 -o "`uname -r | grep -E '(fc|el)[0-9]'`" != "" ]; then
     ## Fedora or AlmaLinux or RedHat Enterprise Linux
-    if [ $MACHINE != "x86_64" -a $MACHINE != "aarch64" ]; then
+    if [ $MACHINE != "x86_64" -a $MACHINE != "aarch64" -a $MACHINE != "i686" ]; then
         echo "Error: Architecture $MACHINE and Kernel $KERNEL for RedHat/Fedora distros not supported!"
         exit
     fi
+    if [ "$MACHINE" = "i686" ]; then
+        FEDORA_REL=""
+        if [ "$DIST_ID" = "fedora" ]; then
+            FEDORA_REL=`sed -n 's/^VERSION_ID=//p' /etc/os-release | tr -d '"'`
+        fi
+        if [ -z "$FEDORA_REL" ]; then
+            FEDORA_REL=`uname -r | sed -nE 's/^.*[.]fc([0-9]+).*$/\1/p'`
+        fi
+        if [ -z "$FEDORA_REL" ]; then
+            echo "Error: Could not determine the Fedora release for i686 architecture!"
+            exit
+        fi
+        MECB="linux-5-i686-fedora-${FEDORA_REL}-microemacs09-${VERSION}-mecb"
+        MEWB="linux-5-i686-fedora-${FEDORA_REL}-microemacs09-${VERSION}-mewb"
+        BASE=`resolve_base "^linux-[0-9]+-i686-fedora-${FEDORA_REL}-microemacs09-${VERSION}-mecb[.]zip$"`
+        if [ -n "$BASE" ]; then
+            MECB="${BASE}-mecb"
+            MEWB="${BASE}-mewb"
+        fi
+    else
     ## The glibc of the running distribution decides which build can run:
     ## AlmaLinux 8 (2.28) / 9 (2.34) / 10 (2.39), Fedora tracks the newest.
-    if [ $KERNEL -eq 4 ]; then
-       ALMA=8; AK=4
-    elif [ $KERNEL -eq 5 ]; then
-       ALMA=9; AK=5
-    else
-       ## AlmaLinux 10 / RHEL 10 and newer Fedora releases (kernel 6 and 7+)
-       ALMA=10; AK=6
-    fi
-    MECB="linux-${AK}-${MACHINE}-almalinux-${ALMA}-microemacs09-${VERSION}-mecb"
-    MEWB="linux-${AK}-${MACHINE}-almalinux-${ALMA}-microemacs09-${VERSION}-mewb"
-    ## The published names carry the full AlmaLinux version (almalinux-8.10)
-    BASE=`resolve_base "^linux-[0-9]+-${MACHINE}-almalinux-${ALMA}([.][0-9]+)?-microemacs09-${VERSION}-mecb[.]zip$"`
-    if [ -n "$BASE" ]; then
-        MECB="${BASE}-mecb"
-        MEWB="${BASE}-mewb"
+        if [ $KERNEL -eq 4 ]; then
+           ALMA=8; AK=4
+        elif [ $KERNEL -eq 5 ]; then
+           ALMA=9; AK=5
+        else
+           ## AlmaLinux 10 / RHEL 10 and newer Fedora releases (kernel 6 and 7+)
+           ALMA=10; AK=6
+        fi
+        MECB="linux-${AK}-${MACHINE}-almalinux-${ALMA}-microemacs09-${VERSION}-mecb"
+        MEWB="linux-${AK}-${MACHINE}-almalinux-${ALMA}-microemacs09-${VERSION}-mewb"
+        ## The published names carry the full AlmaLinux version (almalinux-8.10)
+        BASE=`resolve_base "^linux-[0-9]+-${MACHINE}-almalinux-${ALMA}([.][0-9]+)?-microemacs09-${VERSION}-mecb[.]zip$"`
+        if [ -n "$BASE" ]; then
+            MECB="${BASE}-mecb"
+            MEWB="${BASE}-mewb"
+        fi
     fi
 elif [ $ARCH_LIKE -eq 1 -o "`uname -r | grep -E '(MANJARO|arch1|zen1|cachyos|-aarch64$)'`" != "" ]; then
     ## Arch Linux and childs like Manjaro Linux. This is a rolling release, so
