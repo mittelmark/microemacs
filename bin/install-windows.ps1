@@ -19,8 +19,38 @@ function Version-To-Num ($v) {
     return 0
 }
 
+# Parse a release tag into the display and archive versions used by the installer.
+function Get-ReleaseInfoFromTag ($tag) {
+    $match = [regex]::Match($tag, '^(?:me09_|v)(\d{4})(\d{2})(\d{2})(?:-preview(\d+))?$')
+    if (-not $match.Success) {
+        return $null
+    }
+
+    $year = $match.Groups[1].Value
+    $month = $match.Groups[2].Value
+    $day = $match.Groups[3].Value
+    $previewNumber = $match.Groups[4].Value
+    $legacyTag = $tag.StartsWith("me09_")
+
+    # Legacy tags without an explicit preview suffix used non-first days for previews.
+    $displayPreview = if ($previewNumber) {
+        "-preview$previewNumber"
+    } elseif ($legacyTag -and $day -ne "01") {
+        "-preview1"
+    } else {
+        ""
+    }
+    $assetPreview = if ($previewNumber) { "-preview$previewNumber" } else { "" }
+
+    return [PSCustomObject]@{
+        Tag = $tag
+        Version = "$year.$month$displayPreview"
+        AssetVersion = "$($year.Substring(2))$month$day$assetPreview"
+    }
+}
+
 # Detect latest version from GitHub releases
-# Returns "" when the version cannot be determined (caller must abort,
+# Returns $null when the version cannot be determined (caller must abort,
 # a stale hardcoded fallback version could trigger bogus updates)
 function Get-MeVersion {
     $url = "https://github.com/mittelmark/microemacs/releases/latest"
@@ -41,12 +71,9 @@ function Get-MeVersion {
 
         if ($location) {
             $tag = ($location -split '/')[-1]
-            $version = if ($tag -match '^me09_(\d{4})(\d{2})(\d{2})(?:-preview(\d+))?$') {
-                $preview = if ($Matches[4]) { "-preview$($Matches[4])" } elseif ($Matches[3] -ne "01") { "-preview1" } else { "" }
-                "$($Matches[1]).$($Matches[2])$preview"
-            } else { "" }
+            $release = Get-ReleaseInfoFromTag $tag
             $resp.Close()
-            return $version
+            return $release
         }
 
         $resp.Close()
@@ -57,27 +84,19 @@ function Get-MeVersion {
             $location = $weResp.Headers['Location']
             if ($location) {
                 $tag = ($location -split '/')[-1]
-                $version = if ($tag -match '^me09_(\d{4})(\d{2})(\d{2})(?:-preview(\d+))?$') {
-                    $preview = if ($Matches[4]) { "-preview$($Matches[4])" } elseif ($Matches[3] -ne "01") { "-preview1" } else { "" }
-                    "$($Matches[1]).$($Matches[2])$preview"
-                } else { "" }
-                return $version
+                return Get-ReleaseInfoFromTag $tag
             }
             if ($weResp.ResponseUri -ne $null) {
                 $tag = $weResp.ResponseUri.AbsoluteUri -split '/'
                 $tag = $tag[-1]
-                $version = if ($tag -match '^me09_(\d{4})(\d{2})(\d{2})(?:-preview(\d+))?$') {
-                    $preview = if ($Matches[4]) { "-preview$($Matches[4])" } elseif ($Matches[3] -ne "01") { "-preview1" } else { "" }
-                    "$($Matches[1]).$($Matches[2])$preview"
-                } else { "" }
-                return $version
+                return Get-ReleaseInfoFromTag $tag
             }
         }
     } catch {
         # ignore other errors and fall back
     }
 
-    return ""  # detection failed
+    return $null  # detection failed
 }
 
 # Get installed version by running mecb.exe -V
@@ -298,13 +317,14 @@ if ($installedVersion) {
 }
 
 # Get latest version from GitHub
-$latestVersion = Get-MeVersion
-if (-not $latestVersion) {
+$latestRelease = Get-MeVersion
+if (-not $latestRelease) {
     Write-Host "Error: could not determine the latest version from GitHub."
     Write-Host "Check https://github.com/mittelmark/microemacs/releases/latest manually."
     Write-Host ""
     return
 }
+$latestVersion = $latestRelease.Version
 Write-Host "Latest version: $latestVersion"
 Write-Host ""
 
@@ -321,20 +341,9 @@ if ($installedNum -ge $latestNum -and $installedVersion) {
     return
 }
 
-# Reconstruct me09_YYYYMMDD[-previewN] from the display version.
-if ($latestVersion -match '^(\d{4})\.(\d{2})(?:-preview(\d+))?$') {
-    $year = $Matches[1]
-    $month = $Matches[2]
-    $day = if ($Matches[3]) { "02" } else { "01" }
-    $preview = if ($Matches[3]) { "-preview$($Matches[3])" } else { "" }
-    $tag = "me09_${year}${month}${day}${preview}"
-} else {
-    Write-Host "Error: unsupported latest version '$latestVersion'"
-    return
-}
-
+$tag = $latestRelease.Tag
 $baseUrl = "https://github.com/mittelmark/microemacs/releases/download/$tag"
-$assetVersion = "$($year.Substring(2))$month$day$preview"
+$assetVersion = $latestRelease.AssetVersion
 Write-Host "Downloading from: $baseUrl"
 Write-Host ""
 
