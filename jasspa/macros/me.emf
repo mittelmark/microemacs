@@ -364,6 +364,7 @@ add-file-hook ".groovy .gvy .gy .gsh"                         fhook-groovy
 add-file-hook ".fu"                                           fhook-fusion
 add-file-hook ".hx"                                           fhook-haxe
 add-file-hook ".pml .puml"                                    fhook-puml
+add-file-hook ".d"                                            fhook-d
 ; Add magic hooks
  1 add-file-hook "^#![ \t]*/.*sh"                fhook-shell  ; UNIX shell files
  1 add-file-hook "^#![ \t]*/.*perl"              fhook-perl   ; UNIX perl script
@@ -413,6 +414,7 @@ add-file-hook ".pml .puml"                                    fhook-puml
 -1 add-file-hook "-!-[ \t]*ps1.*-!-"             fhook-ps1    ; -!- ps1 -!-
 -1 add-file-hook "-!-[ \t]*asciidoc.*-!-"        fhook-adoc   ; -!- asciidoc -!-
 -1 add-file-hook "-[*!]-[ \t]*doctools manpage"  fhook-dtools ; -!- doctools manpage (Tcl)
+-1 add-file-hook "-!-[ \t]*d[ \t]*-!-"          fhook-d      ; -!- D -!-
 -1 add-file-hook "^diff "                        fhook-diff   ; diff -Naur file.c ...
 
 ; Initialize the top menu line

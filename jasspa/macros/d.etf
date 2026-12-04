@@ -1,0 +1,14 @@
+// -!- D -!- 
+// Copyright (c) $YEAR$ $COMPANY$.
+//
+// LICENSE:
+//
+// Synopsis:    $CURSOR$
+// Authors:     $USER_NAME$
+
+
+import std.stdio;
+
+int main () {
+    writefln("Hello World!");
+}

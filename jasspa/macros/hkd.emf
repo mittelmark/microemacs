@@ -1,0 +1,213 @@
+; -!- emf -!-
+; This is part of the JASSPA MicroEmacs macro files
+; Copyright (C) 1999-2026 JASSPA (www.jasspa.com), Detlef Groth
+; See the file me.emf for copying and conditions.
+;
+; Created:     2026-12-04
+; Synopsis:    D Language hook - https://dlang.org/
+;              dmd -o- -wi "%f"      ## check syntax, warnings
+;              dub init && dub build ## package manager / build
+;              dfmt "%f"             ## source code formatter
+; Author:     Detlef Groth, University of Potsdam
+;
+define-macro fhook-d
+    set-variable $buffer-mask "luh1"
+    @# buffer-init "d"
+    buffer-init-hooks
+!emacro
+
+; buffer-init variables
+set-variable .fhook-d.name "D"
+set-variable .fhook-d.setup &reg "/history/fhook/d" "bdfghnopx"
+set-variable .fhook-d.setup-mask "abdefghikmnoptuxlrv"
+set-variable .fhook-d.tags "ctags"
+set-variable .fhook-d.setup-flags   "|l|r|v|"
+set-variable .fhook-d.setup-labels  "|Ddoc highlighting|Brace highlighting|Bad D highlighting|"
+
+; Comments
+set-variable .fhook-d.comment      "|//||/|// | //|r|"
+; Ddoc line comment - /// summary
+set-variable .fhook-d.comment-1    "|///||/|/// | ///||"
+; Ddoc block comment - /** ... */
+set-variable .fhook-d.comment-2    "|/**| */|*| * | * |f|"
+; Plain block comment
+set-variable .fhook-d.comment-3    "|/*| */|*| * | * |f|"
+
+; Set up collapse for D
+set-variable .fhook-d.collapse-open  "^\\(class \\|interface \\|struct \\|union \\|enum \\|template \\|module \\|package \\|import \\)"
+set-variable .fhook-d.collapse-close "^[a-zA-Z#]\\|\\'"
+set-variable .fhook-d.collapse-mclose "0"
+set-variable .fhook-d.collapse-mnext "-1"
+
+; setup item-list
+set-variable .fhook-d.item-list-s1  "^[ \t]*\\(static[ \t]+\\|const[ \t]+\\|immutable[ \t]+\\|shared[ \t]+\\|pure[ \t]+\\|nothrow[ \t]+\\|ref[ \t]+\\|scope[ \t]+\\|package[ \t]+\\|private[ \t]+\\|protected[ \t]+\\|public[ \t]+\\|export[ \t]+\\|deprecated[ \t]+\\|final[ \t]+\\|abstract[ \t]+\\|override[ \t]+\\|synchronized[ \t]+\\|inout[ \t]+\\|lazy[ \t]+\\|extern[ \t]+\\|@[a-zA-Z_][a-zA-Z0-9_]*[ \t]+\\)*[ \t]*[a-zA-Z_][a-zA-Z0-9_]*[ \t]*(\\([^)]*\\))[ \t]*[{;]"
+set-variable .fhook-d.item-list-r1  "Func \\ecB\\1\\ecA"
+set-variable .fhook-d.item-list-s2  "^[ \t]*\\(abstract[ \t]+\\|final[ \t]+\\)?class[ \t]+\\(\\w\\)"
+set-variable .fhook-d.item-list-r2  "Clss \\ecB\\2\\ecA"
+set-variable .fhook-d.item-list-s3  "^[ \t]*interface[ \t]+\\(\\w\\)"
+set-variable .fhook-d.item-list-r3  "Intr \\ecB\\1\\ecA"
+set-variable .fhook-d.item-list-s4  "^[ \t]*\\(const[ \t]+\\|immutable[ \t]+\\|shared[ \t]+\\)?struct[ \t]+\\(\\w\\)"
+set-variable .fhook-d.item-list-r4  "Strc \\ecB\\2\\ecA"
+set-variable .fhook-d.item-list-s5  "^[ \t]*union[ \t]+\\(\\w\\)"
+set-variable .fhook-d.item-list-r5  "Unio \\ecB\\1\\ecA"
+set-variable .fhook-d.item-list-s6  "^[ \t]*enum[ \t]+\\(\\w\\)"
+set-variable .fhook-d.item-list-r6  "Enum \\ecB\\1\\ecA"
+set-variable .fhook-d.item-list-s7  "^[ \t]*template[ \t]+\\(\\w\\)"
+set-variable .fhook-d.item-list-r7  "Tmpl \\ecB\\1\\ecA"
+set-variable .fhook-d.item-list-s8  "^[ \t]*alias[ \t]+\\(\\w\\)"
+set-variable .fhook-d.item-list-r8  "Alis \\ecB\\1\\ecA"
+set-variable .fhook-d.item-list-s9  "^[ \t]*\\(static[ \t]+\\|shared[ \t]+\\)?\\(this\\)[ \t]*("
+set-variable .fhook-d.item-list-r9  "Ctor \\ecB\\2\\ecA"
+set-variable .fhook-d.item-list-s10 "^[ \t]*\\(static[ \t]+\\|shared[ \t]+\\)?\\(~this\\)[ \t]*("
+set-variable .fhook-d.item-list-r10 "Dtor \\ecB\\2\\ecA"
+
+!if &and &sin "h" .fhook-d.setup &band .hilight.flags 0x02
+    !if &not &exist .hilight.d
+        set-variable .hilight.d &pinc .hilight.next 1
+      !endif
+    0 hilight .hilight.d 0                 $global-scheme
+    ; Comments
+    hilight .hilight.d 2 "///"             .scheme.comment
+    hilight .hilight.d 2 "^//"             .scheme.comment
+    hilight .hilight.d 2 "/\\*"           .scheme.comment
+    ; Ddoc block - /**
+    hilight .hilight.d 2 "/\\*\\*"         .scheme.doc
+    ; Strings
+    hilight .hilight.d 4 "\"" "\"" "\\"    .scheme.string
+    ; Single quotes
+    hilight .hilight.d 4 "'" "'" "\\"      .scheme.string
+    ; Backtick raw strings
+
+
+    ;hilight .hilight.d 4 "`" "`"          .scheme.string
+    ; Preprocessor variables
+    hilight .hilight.d 1 "__FILE__"        .scheme.prepro
+    hilight .hilight.d 1 "__LINE__"        .scheme.prepro
+    hilight .hilight.d 1 "__VERSION__"     .scheme.prepro
+    hilight .hilight.d 1 "__MODULE__"      .scheme.prepro
+    ; Keywords
+    hilight .hilight.d 1 "abstract"       .scheme.keyword
+    hilight .hilight.d 1 "alias"          .scheme.keyword
+    hilight .hilight.d 1 "align"          .scheme.keyword
+    hilight .hilight.d 1 "asm"            .scheme.keyword
+    hilight .hilight.d 1 "assert"         .scheme.keyword
+    hilight .hilight.d 1 "auto"           .scheme.keyword
+    hilight .hilight.d 1 "body"           .scheme.keyword
+    hilight .hilight.d 1 "break"          .scheme.keyword
+    hilight .hilight.d 1 "case"           .scheme.keyword
+    hilight .hilight.d 1 "cast"           .scheme.keyword
+    hilight .hilight.d 1 "catch"          .scheme.keyword
+    hilight .hilight.d 1 "const"          .scheme.keyword
+    hilight .hilight.d 1 "continue"       .scheme.keyword
+    hilight .hilight.d 1 "debug"          .scheme.keyword
+    hilight .hilight.d 1 "default"        .scheme.keyword
+    hilight .hilight.d 1 "deprecated"     .scheme.keyword
+    hilight .hilight.d 1 "do"             .scheme.keyword
+    hilight .hilight.d 1 "else"           .scheme.keyword
+    hilight .hilight.d 1 "enum"           .scheme.keyword
+    hilight .hilight.d 1 "export"         .scheme.keyword
+    hilight .hilight.d 1 "extern"         .scheme.keyword
+    hilight .hilight.d 1 "final"          .scheme.keyword
+    hilight .hilight.d 1 "finally"        .scheme.keyword
+    hilight .hilight.d 1 "for"            .scheme.keyword
+    hilight .hilight.d 1 "foreach"        .scheme.keyword
+    hilight .hilight.d 1 "function"       .scheme.keyword
+    hilight .hilight.d 1 "goto"           .scheme.keyword
+    hilight .hilight.d 1 "immutable"      .scheme.keyword
+    hilight .hilight.d 1 "import"         .scheme.keyword
+    hilight .hilight.d 1 "in"             .scheme.keyword
+    hilight .hilight.d 1 "inout"          .scheme.keyword
+    hilight .hilight.d 1 "invariant"      .scheme.keyword
+    hilight .hilight.d 1 "is"             .scheme.keyword
+    hilight .hilight.d 1 "lazy"           .scheme.keyword
+    hilight .hilight.d 1 "mixin"          .scheme.keyword
+    hilight .hilight.d 1 "new"            .scheme.keyword
+    hilight .hilight.d 1 "nothrow"        .scheme.keyword
+    hilight .hilight.d 1 "null"           .scheme.keyword
+    hilight .hilight.d 1 "override"       .scheme.keyword
+    hilight .hilight.d 1 "package"        .scheme.keyword
+    hilight .hilight.d 1 "private"        .scheme.keyword
+    hilight .hilight.d 1 "pure"           .scheme.keyword
+    hilight .hilight.d 1 "public"         .scheme.keyword
+    hilight .hilight.d 1 "ref"            .scheme.keyword
+    hilight .hilight.d 1 "return"         .scheme.keyword
+    hilight .hilight.d 1 "shared"         .scheme.keyword
+    hilight .hilight.d 1 "static"         .scheme.keyword
+    hilight .hilight.d 1 "struct"         .scheme.keyword
+    hilight .hilight.d 1 "synchronized"   .scheme.keyword
+    hilight .hilight.d 1 "template"       .scheme.keyword
+    hilight .hilight.d 1 "this"           .scheme.keyword
+    hilight .hilight.d 1 "throw"          .scheme.keyword
+    hilight .hilight.d 1 "true"           .scheme.keyword
+    hilight .hilight.d 1 "try"            .scheme.keyword
+    hilight .hilight.d 1 "typedef"        .scheme.keyword
+    hilight .hilight.d 1 "typeof"         .scheme.keyword
+    hilight .hilight.d 1 "union"          .scheme.keyword
+    hilight .hilight.d 1 "unittest"       .scheme.keyword
+    hilight .hilight.d 1 "version"        .scheme.keyword
+    hilight .hilight.d 1 "while"          .scheme.keyword
+
+    ; Types
+    hilight .hilight.d 1 "bool"           .scheme.type
+    hilight .hilight.d 1 "byte"           .scheme.type
+    hilight .hilight.d 1 "char"           .scheme.type
+    hilight .hilight.d 1 "dchar"          .scheme.type
+    hilight .hilight.d 1 "double"         .scheme.type
+    hilight .hilight.d 1 "float"          .scheme.type
+    hilight .hilight.d 1 "int"            .scheme.type
+    hilight .hilight.d 1 "long"           .scheme.type
+    hilight .hilight.d 1 "real"           .scheme.type
+    hilight .hilight.d 1 "short"          .scheme.type
+    hilight .hilight.d 1 "string"         .scheme.type
+    hilight .hilight.d 1 "ubyte"          .scheme.type
+    hilight .hilight.d 1 "uint"           .scheme.type
+    hilight .hilight.d 1 "ulong"          .scheme.type
+    hilight .hilight.d 1 "ushort"         .scheme.type
+    hilight .hilight.d 1 "void"           .scheme.type
+    hilight .hilight.d 1 "wchar"          .scheme.type
+    hilight .hilight.d 1 "wstring"        .scheme.type
+    hilight .hilight.d 1 "dstring"        .scheme.type
+    hilight .hilight.d 1 "size_t"         .scheme.type
+    1000 ml-write "here 4"
+
+    ; Numbers
+    !if &band .hilight.flags 0x08
+        hilight .hilight.d 1 "0[xX][0-9a-fA-F]" .scheme.constant
+        hilight .hilight.d 1 "0b[01]"         .scheme.constant
+        hilight .hilight.d 1 "[[:digit:]]+"   .scheme.constant
+    !endif
+    ; Ddoc block
+    !if &sin "l" .fhook-d.setup
+        hilight .hilight.d 1 "\\*\\*"     .scheme.doc
+    !endif
+    ; Braces
+    !if &sin "r" .fhook-d.setup
+        ;hilight .hilight.d 1 "[{}]"      .scheme.punctuation
+    !endif
+    ; Bad D constructs
+    !if &sin "v" .fhook-d.setup
+        hilight .hilight.d 1 "goto"      .scheme.error
+        hilight .hilight.d 1 "register"  .scheme.error
+    !endif
+!endif
+
+
+; Indentation
+!if &sin "d" .fhook-d.setup
+    0 indent .hilight.d 4
+    ;indent .hilight.d "\{" 4 0 0
+    ;indent .hilight.d "\}" 4 0 0
+!endif
+
+
+; Tools
+!if &not &seq &which "dmd" "ERROR"
+    set-variable %fhook-d-lint  "dmd -o- -wi \"%f\""
+    set-variable %fhook-d-exec  "dmd \"%f\" -of %b && %b"
+    !if &not &seq &which "dfmt" "ERROR"
+        set-variable %fhook-d-format "dfmt \"%f\""
+    !endif
+!endif
+
+; End of buffer-init
+buffer-init-fhook "d"
