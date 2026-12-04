@@ -1620,6 +1620,8 @@
   [doctools(9)](doctools(9)) Tcl doctools manual page    
   [dot(9)](dot(9)) Graphviz dot diagram file   
   [dtools(9)](dtools(9)) Tcl doctools manual page      
+  [d(9)](d(9)) D programming language  
+  [dlang(9)](dlang(9)) D programming language  
   [e(9)](e(9)) Euphoria programming language file    
   [ehf(9)](ehf(9)) MicroEmacs 2009 help file  
   [emf(9)](emf(9)) MicroEmacs 2009 Macro File  
@@ -3516,6 +3518,8 @@
   [dart(9)](dart(9)) Dart programming language  
   [dbx(3)](dbx(3)) UNIX Debugger  
   [dtools(9)](dtools(9)) Tcl doctools manual page  
+  [d(9)](d(9)) D programming language  
+  [dlang(9)](dlang(9)) D programming language  
   [def(9)](def(9)) C or C++ definition file  
   [define-help(2)](define-help(2)) Define help information  
   [define-macro(2)](define-macro(2)) Define a new macro  

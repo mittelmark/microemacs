@@ -22,7 +22,7 @@ set-variable .fhook-d.setup &reg "/history/fhook/d" "bdfghnopx"
 set-variable .fhook-d.setup-mask "abdefghikmnoptuxlrv"
 set-variable .fhook-d.tags "ctags"
 set-variable .fhook-d.setup-flags   "|l|r|v|"
-set-variable .fhook-d.setup-labels  "|Ddoc highlighting|Brace highlighting|Bad D highlighting|"
+set-variable .fhook-d.setup-labels  "|Ddoc highlighting|Brace highlighting|Empty-body warning|"
 
 ; Comments
 set-variable .fhook-d.comment      "|//||/|// | //|r|"
@@ -40,21 +40,21 @@ set-variable .fhook-d.collapse-mclose "0"
 set-variable .fhook-d.collapse-mnext "-1"
 
 ; setup item-list
-set-variable .fhook-d.item-list-s1  "^[ \t]*\\(static[ \t]+\\|const[ \t]+\\|immutable[ \t]+\\|shared[ \t]+\\|pure[ \t]+\\|nothrow[ \t]+\\|ref[ \t]+\\|scope[ \t]+\\|package[ \t]+\\|private[ \t]+\\|protected[ \t]+\\|public[ \t]+\\|export[ \t]+\\|deprecated[ \t]+\\|final[ \t]+\\|abstract[ \t]+\\|override[ \t]+\\|synchronized[ \t]+\\|inout[ \t]+\\|lazy[ \t]+\\|extern[ \t]+\\|@[a-zA-Z_][a-zA-Z0-9_]*[ \t]+\\)*[ \t]*[a-zA-Z_][a-zA-Z0-9_]*[ \t]*(\\([^)]*\\))[ \t]*[{;]"
-set-variable .fhook-d.item-list-r1  "Func \\ecB\\1\\ecA"
-set-variable .fhook-d.item-list-s2  "^[ \t]*\\(abstract[ \t]+\\|final[ \t]+\\)?class[ \t]+\\(\\w\\)"
+set-variable .fhook-d.item-list-s1  "^[ \t]*\\(\\w+[ \t]+\\)?\\(\\w+\\)[ \t]*\\([^)]*\\)[ \t]*[{;]"
+set-variable .fhook-d.item-list-r1  "Func \\ecB\\2\\ecA"
+set-variable .fhook-d.item-list-s2  "^[ \t]*\\(abstract[ \t]+\\|final[ \t]+\\)?class[ \t]+\\(\\w+\\)"
 set-variable .fhook-d.item-list-r2  "Clss \\ecB\\2\\ecA"
-set-variable .fhook-d.item-list-s3  "^[ \t]*interface[ \t]+\\(\\w\\)"
+set-variable .fhook-d.item-list-s3  "^[ \t]*interface[ \t]+\\(\\w+\\)"
 set-variable .fhook-d.item-list-r3  "Intr \\ecB\\1\\ecA"
-set-variable .fhook-d.item-list-s4  "^[ \t]*\\(const[ \t]+\\|immutable[ \t]+\\|shared[ \t]+\\)?struct[ \t]+\\(\\w\\)"
+set-variable .fhook-d.item-list-s4  "^[ \t]*\\(const[ \t]+\\|immutable[ \t]+\\|shared[ \t]+\\)?struct[ \t]+\\(\\w+\\)"
 set-variable .fhook-d.item-list-r4  "Strc \\ecB\\2\\ecA"
-set-variable .fhook-d.item-list-s5  "^[ \t]*union[ \t]+\\(\\w\\)"
+set-variable .fhook-d.item-list-s5  "^[ \t]*union[ \t]+\\(\\w+\\)"
 set-variable .fhook-d.item-list-r5  "Unio \\ecB\\1\\ecA"
-set-variable .fhook-d.item-list-s6  "^[ \t]*enum[ \t]+\\(\\w\\)"
+set-variable .fhook-d.item-list-s6  "^[ \t]*enum[ \t]+\\(\\w+\\)"
 set-variable .fhook-d.item-list-r6  "Enum \\ecB\\1\\ecA"
-set-variable .fhook-d.item-list-s7  "^[ \t]*template[ \t]+\\(\\w\\)"
+set-variable .fhook-d.item-list-s7  "^[ \t]*template[ \t]+\\(\\w+\\)"
 set-variable .fhook-d.item-list-r7  "Tmpl \\ecB\\1\\ecA"
-set-variable .fhook-d.item-list-s8  "^[ \t]*alias[ \t]+\\(\\w\\)"
+set-variable .fhook-d.item-list-s8  "^[ \t]*alias[ \t]+\\(\\w+\\)"
 set-variable .fhook-d.item-list-r8  "Alis \\ecB\\1\\ecA"
 set-variable .fhook-d.item-list-s9  "^[ \t]*\\(static[ \t]+\\|shared[ \t]+\\)?\\(this\\)[ \t]*("
 set-variable .fhook-d.item-list-r9  "Ctor \\ecB\\2\\ecA"
@@ -168,7 +168,6 @@ set-variable .fhook-d.item-list-r10 "Dtor \\ecB\\2\\ecA"
     hilight .hilight.d 1 "wstring"        .scheme.type
     hilight .hilight.d 1 "dstring"        .scheme.type
     hilight .hilight.d 1 "size_t"         .scheme.type
-    1000 ml-write "here 4"
 
     ; Numbers
     !if &band .hilight.flags 0x08
@@ -186,8 +185,12 @@ set-variable .fhook-d.item-list-r10 "Dtor \\ecB\\2\\ecA"
     !endif
     ; Bad D constructs
     !if &sin "v" .fhook-d.setup
-        hilight .hilight.d 1 "goto"      .scheme.error
-        hilight .hilight.d 1 "register"  .scheme.error
+        ; Empty loop body - stray semi-colon after the condition, i.e.
+        ; while (i < 10);
+        ; { ... }
+        hilight .hilight.d 2 "\\s\\{while[ \t]*([^()]*)[ \t]*;" .scheme.error
+        hilight .hilight.d 2 "\\s\\{for[ \t]*([^()]*)[ \t]*;"  .scheme.error
+        hilight .hilight.d 2 "\\s\\{if[ \t]*([^()]*)[ \t]*;"    .scheme.error
     !endif
 !endif
 

@@ -60,7 +60,7 @@ html-all: $(SMD)
 	bash ../bin/me-tools.sh me2html $(SMD) html m5var 0 12
 	bash ../bin/me-tools.sh me2html $(SMD) html m5var 19 93
 	bash ../bin/me-tools.sh me2html $(SMD) html m8fil 0 8
-	bash ../bin/me-tools.sh me2html $(SMD) html m9typ 0 75
+	bash ../bin/me-tools.sh me2html $(SMD) html m9typ 0 77
 ehf: $(SMD)
 	bash ../bin/me-tools.sh smd2ehf header.txt $(SMD) > me.ehf
 clean:

@@ -58450,4 +58450,127 @@ $a
   [collapse-all(3)](collapse-all(3)), [collapse-current(3)](collapse-current(3)),
     
   [Supported File Types](MicroEmacs - Supported File Types).
+!! me-id: m9typ077
+! 9 d
+! 9 dlang
+! 5 %fhook-d-exec
+! 5 %fhook-d-format
+! 5 %fhook-d-lint
+
+## NAME
+
+|%fhook-d-exec
+  %fhook-d-exec - command to execute D files
+|%fhook-d-format
+  %fhook-d-format - formatting command for D files
+|%fhook-d-lint
+  %fhook-d-lint - linting command for D files
+$a
+
+## SYNOPSIS
+
+
+  d - D programming language file hook
+  __%fhook-d-exec__  
+  __%fhook-d-format__  
+  __%fhook-d-lint__  
+
+
+## FILES
+
+
+  __hkd.emf__ - D programming language hook definition  
+  __d.etf__ - D programming language template file
+  __d.eaf__ - D programming language abbreviation file
+
+## EXTENSIONS
+
+
+  __.d__ - D file
+
+
+## MAGIC STRINGS
+
+
+  __-!- D -!-__
+  
+  >  MicroEmacs specific tag, recognizes the file as a D source file.
+     D files may be extension-less and are still recognized.
+
+
+## DESCRIPTION
+
+
+  The __d__ file hook provides simple hilighting of D (Dlang) files,
+  folding, item listing, abbreviations and indentation support.
+  See [dlang.org](https://dlang.org) for the language reference.
+
+  __General Editing__
+  
+  >  On creating a new file, a new header is automatically included into
+     the file. [time(2m)](time(2m)) is by default enabled, allowing the modification
+     time-stamp to be maintained in the header.
+
+  __Hilighting__
+  
+  >  The hilighting features allow keywords, types, comments, strings,
+     characters and Ddoc documentation of the language to be differentiated
+     and rendered in different colors.
+
+  __Auto Layout__
+  
+  >  The [indentation mechanism](indent(2)) is enabled which performs automatic
+     layout of the text. [restyle-region(3)](restyle-region(3)) and [restyle-buffer(3)](restyle-buffer(3)) are
+     available to reformat (re-layout) selected sections of the buffer, or
+     the whole buffer, respectively based on the curly braces.
+
+  __Folding and Information Hiding__
+  
+  >  Generic folding is enabled within the D files. The folds occur about
+     class, interface, struct, union, enum, template, module and import
+     blocks delimited by curly braces.
+
+  > - [collapse-all(3)](collapse-all(3)) - (un)folds all regions in the file, 
+    - [collapse-current(3)](collapse-current(3)) - (un)folds the current region. 
+
+  __Navigation via Item List__
+
+  >  The D mode offers beside folding as well support for displaying an outline
+     of the functions, classes, interfaces, structs, enums, templates and
+     constructors of the D file for easy navigation using the 
+     [item-list(3)](item-list(3)) command. 
+
+  __Abbreviations__
+
+  >  The installation comes with a default abbreviation file for D file
+     editing which can be used by writing short abbreviations like
+     _"if_", _"fo_" (for), _"cl_" (class) or _"ut_" (unittest) - and then
+     pressing the key-binding for the [expand-abbrev-handle(3)](expand-abbrev-handle(3)) command.
+     The list of abbreviations can be used interactively in the GUI version of
+     MicroEmacs using the [abbrev-list(3)](abbrev-list(3)) command.
+
+  __Executing, Formatting and Linting__
+  
+  > __%fhook-d-exec__ - The command to execute the current D file, default
+       is set to _"dmd \"%f\" -of %b && %b"_ where %f represents the file name  
+  > __%fhook-d-format__ - The command to format the current D file, default  
+       is set to _"dfmt \"%f\"_" where %f represents the file name  
+  > __%fhook-d-lint__ - The command to check/lint the current D file, 
+       default is set to _"dmd -o- -wi \"%f\"_" 
+  
+  > The settings assume that the _dmd_ compiler and the _dfmt_ formatter are available
+    via the _PATH_ environment variable. On Windows you must insert here either the
+    complete _PATH_ to the _dmd_ executable or add the folder where this file is to the
+    _PATH_ variable.
+
+  > These global variables should be changed if necessary usually within your _USERNAME.emf_ 
+    or the _myd.emf_ file. 
+    
+## SEE ALSO
+
+
+  [Supported File Types](MicroEmacs - Supported File Types),
+  [expand-abbrev-handle(3)](expand-abbrev-handle(3)), [abbrev-list(3)](abbrev-list(3)), [collapse-all(3)](collapse-all(3)), 
+  [collapse-current(3)](collapse-current(3)), [compile(3)](compile(3)), [find-tag(2)](find-tag(2)), [file-exec(3)](file-exec(3)), 
+  [file-format(3)](file-format(3)), [file-lint(3)](file-lint(3)), [time(2m)](time(2m)).
 !! me-id: meende
