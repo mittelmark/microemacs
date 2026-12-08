@@ -114,13 +114,14 @@ set-variable .fhook-d.item-list-r10 "Dtor \\ecB\\2\\ecA"
     hilight .hilight.d 1 "function"       .scheme.keyword
     hilight .hilight.d 1 "goto"           .scheme.keyword
     hilight .hilight.d 1 "immutable"      .scheme.keyword
-    hilight .hilight.d 1 "import"         .scheme.keyword
+    hilight .hilight.d 2 "^import"        .scheme.prepro
     hilight .hilight.d 1 "in"             .scheme.keyword
     hilight .hilight.d 1 "inout"          .scheme.keyword
     hilight .hilight.d 1 "invariant"      .scheme.keyword
     hilight .hilight.d 1 "is"             .scheme.keyword
     hilight .hilight.d 1 "lazy"           .scheme.keyword
     hilight .hilight.d 1 "mixin"          .scheme.keyword
+    hilight .hilight.d 2 "^module"        .scheme.prepro   
     hilight .hilight.d 1 "new"            .scheme.keyword
     hilight .hilight.d 1 "nothrow"        .scheme.keyword
     hilight .hilight.d 1 "null"           .scheme.keyword
