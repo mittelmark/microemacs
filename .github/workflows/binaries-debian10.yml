@@ -5,15 +5,31 @@ on:
 
 jobs:
   build:
-    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        arch: [x86_64, aarch64, i686]
+        ## aarch64 is built on the native arm64 hosted runner (free for
+        ## public repositories) instead of being emulated with QEMU on an
+        ## x86_64 runner - the build is several times faster that way.
+        ## i686 stays on the x86_64 runner: a 32-bit container executes
+        ## natively there, no emulation either.
+    runs-on: ${{ matrix.arch == 'aarch64' && 'ubuntu-24.04-arm' || 'ubuntu-latest' }}
     timeout-minutes: 45
-    name: Build in Debian 10 buster (x86_64)
+    name: Build in Debian 10 buster (${{ matrix.arch }})
     env:
       ## A container shares the kernel of its host, so "uname -r" inside the
       ## build would report the GitHub runner kernel, not the Debian one. Pin
       ## the value that ends up in the release name: Debian 10 buster ships
-      ## the 4.19 kernel, so the archive is named linux-4-...
+      ## the 4.19 kernel on every architecture, so the archive is named
+      ## linux-4-...
       KERNEL: "4"
+      ## "uname -m" reports the kernel architecture (x86_64) even inside a
+      ## 32-bit container, so the release name has to be told that the
+      ## toolchain builds for i686. For x86_64 and aarch64 this matches
+      ## "uname -m" anyway - passing it for all three keeps the release
+      ## name identical to the matrix entry.
+      MACHINE: ${{ matrix.arch }}
     steps:
     - uses: actions/checkout@v7
 
@@ -22,11 +38,15 @@ jobs:
     ## the former hand-built Ubuntu 20 archive: glibc 2.28 is older than the
     ## glibc 2.31 of Ubuntu 20.04, i.e. the binaries run on Debian 10 and on
     ## every newer glibc distribution (Ubuntu 18.04+, Debian 10+, RHEL 8+).
+    ## docker resolves the debian:10 image for the runner's own architecture
+    ## (amd64 and arm64 manifests), only the 32-bit build needs an explicit
+    ## --platform linux/386.
     - name: Install and Compile in Debian 10
       id: test
       run: |
         docker run --rm \
-          -e KERNEL \
+          ${{ matrix.arch == 'i686' && '--platform linux/386 --security-opt seccomp=unconfined --dns 1.1.1.1 --dns 8.8.8.8' || '' }} \
+          -e KERNEL -e MACHINE \
           --volume "$PWD:/src" --workdir /src \
           debian:10 \
           sh -euc '
@@ -52,24 +72,39 @@ jobs:
               libxft-dev libfontconfig1-dev pkg-config zip unzip
             echo "== Debian: $(cat /etc/debian_version)"
             echo "== uname: $(uname -a)"
+            echo "== arch:  $(dpkg --print-architecture)"
             echo "== gcc:   $(gcc --version | head -n 1)"
             echo "== glibc: $(ldd --version | head -n 1)"
             ## guard: the release name is derived from /etc/os-release inside
             ## the container, so the image must really be Debian 10 buster
             grep -q "^VERSION_ID=\"10\"" /etc/os-release
-            ## guard: the archive is named linux-...-x86_64-..., so the
-            ## container must run on an x86_64 host (not an arm runner)
-            test "$(uname -m)" = "x86_64"
+            ## guard: the container architecture must match the matrix entry,
+            ## the release name (linux-4-<arch>-debian-10-...) is built from it
+            case "$(dpkg --print-architecture)" in
+              amd64) test "${{ matrix.arch }}" = "x86_64" ;;
+              arm64) test "${{ matrix.arch }}" = "aarch64" ;;
+              i386)  test "${{ matrix.arch }}" = "i686" ;;
+              *) echo "Unsupported architecture: $(dpkg --print-architecture)" >&2; exit 1 ;;
+            esac
             make -j"$(nproc)" bfs/bin
             make -j"$(nproc)" mec
             make -j"$(nproc)" mew
             make -j"$(nproc)" mecw
             make mecb mewb mecwb
-            make MACHINE=x86_64 KERNEL="$KERNEL" release app=mecb
-            make MACHINE=x86_64 KERNEL="$KERNEL" release app=mewb
-            make MACHINE=x86_64 KERNEL="$KERNEL" release app=mecwb
-            ## smoke test: the standalone mecb must run and report its version
-            for b in *-mecb.bin; do echo "== $b"; ./$b -V; done
+            make MACHINE="$MACHINE" KERNEL="$KERNEL" release app=mecb
+            make MACHINE="$MACHINE" KERNEL="$KERNEL" release app=mewb
+            make MACHINE="$MACHINE" KERNEL="$KERNEL" release app=mecwb
+            ## smoke test: the standalone mecb must run and report its version.
+            ## "file" is not installed in the image, so verify the ELF class
+            ## with readelf (binutils, pulled in by build-essential).
+            want=ELF64
+            if [ "$MACHINE" = "i686" ]; then want=ELF32; fi
+            for b in *-mecb.bin; do
+              echo "== $b"
+              readelf -h "$b" | grep -E "Class:|Machine:"
+              readelf -h "$b" | grep -q "$want" || { echo "expected a $want binary: $b"; exit 1; }
+              ./$b -V
+            done
           '
         ## the build ran as root inside the container - hand the files back
         ## to the runner user so later steps and the upload can read them
@@ -82,7 +117,7 @@ jobs:
          ls -l linux-*/
          ## the release name must be the Debian 10 one, the install script and
          ## the release assembly rely on the distribution and version string
-         ls -d linux-4-x86_64-debian-10-microemacs09-*/ >/dev/null
+         ls -d linux-4-${{ matrix.arch }}-debian-10-microemacs09-*/ >/dev/null
          ## each packaging run must have produced non-empty archives and the
          ## sha256 checksum file written by makefiles/release.gmk
          for d in linux-*/; do
@@ -97,5 +132,5 @@ jobs:
     - name: Upload Debian 10 Combined Release
       uses: actions/upload-artifact@v6
       with:
-        name: Release-Debian-10-x86_64
+        name: Release-Debian-10-${{ matrix.arch }}
         path: linux-*/

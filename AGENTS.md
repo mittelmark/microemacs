@@ -1070,7 +1070,7 @@ before uploading and publishes one artifact per matrix entry.
 | Target | Workflow | Release name |
 |--------|----------|--------------|
 | glibc, legacy (RHEL 8, Debian 10, Ubuntu 18.04+) | `binaries-almalinux.yml` (`alma: 8`) | `linux-4-<arch>-almalinux-8.10-*` |
-| glibc 2.28, Debian 10 buster (x86_64) | `binaries-debian10.yml` | `linux-4-x86_64-debian-10-*` |
+| glibc 2.28, Debian 10 buster (x86_64, aarch64, i686) | `binaries-debian10.yml` | `linux-4-<arch>-debian-10-*` |
 | glibc, RHEL 9 / Debian 12 / Ubuntu 22.04+ | `binaries-almalinux.yml` (`alma: 9`) | `linux-5-<arch>-almalinux-9.8-*` |
 | glibc, RHEL 10 / Debian 13 / Ubuntu 24.04+ | `binaries-almalinux.yml` (`alma: 10`) | `linux-6-<arch>-almalinux-10.2-*` |
 | Ubuntu 22.04 / 24.04 / 26.04 | `binaries-linux.yml` | `linux-6\|7-<arch>-ubuntu-22.04\|24.04\|26.04-*` |
