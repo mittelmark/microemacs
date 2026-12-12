@@ -52,7 +52,7 @@
 #define mePREVIEW       ""
 #define meGITHUB        "github.com/mittelmark/microemacs"
 #define meAUTHOR        "D.Groth"
-#define meRELEASE       "2621202"
+#define meRELEASE       "261202"
 #define meDISPLAY_VERSION meCALYEAR "." meMONTH mePREVIEW
 /* Version information - Date of build */
 #define meDATE          meCALYEAR "/" meMONTH "/" meDAY mePREVIEW
