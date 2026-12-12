@@ -1705,6 +1705,8 @@ Miscellaneous Information
     lsdoctools(9)lmdoctools(9)le Tcl doctools manual page    
     lsdot(9)lmdot(9)le Graphviz dot diagram file   
     lsdtools(9)lmdtools(9)le Tcl doctools manual page      
+    lsd(9)lmd(9)le D programming language  
+    lsdlang(9)lmdlang(9)le D programming language  
     lse(9)lme(9)le Euphoria programming language file    
     lsehf(9)lmehf(9)le MicroEmacs 2009 help file  
     lsemf(9)lmemf(9)le MicroEmacs 2009 Macro File  
@@ -3596,6 +3598,8 @@ Miscellaneous Information
     lsdart(9)lmdart(9)le Dart programming language  
     lsdbx(3)lmdbx(3)le UNIX Debugger  
     lsdtools(9)lmdtools(9)le Tcl doctools manual page  
+    lsd(9)lmd(9)le D programming language  
+    lsdlang(9)lmdlang(9)le D programming language  
     lsdef(9)lmdef(9)le C or C++ definition file  
     lsdefine-help(2)lmdefine-help(2)le Define help information  
     lsdefine-macro(2)lmdefine-macro(2)le Define a new macro  
@@ -44430,12 +44434,12 @@ $a
        In CUA mode, cGF12cA opens Save As (cGA-C-scA is an alternative where
        available). cGF4cA runs Diff Changes, cGF5cA Compile, cGF7cA Spell Buffer,
        cGF8cA Notes, and cGF10cA or cGC-F10cA opens the File Browser. Window and
-       buffer navigation use cGC-tcA followed by cG0cA through cG7cA in both
+       buffer navigation use cGC-kcA followed by cG0cA through cG3cA in both
        terminal and window versions: cG0cA deletes a window, cG1cA keeps one
-       window, cG2cA/cG3cA split vertically/horizontally, cG4cA/cG5cA select the
-       previous/next window, and cG6cA/cG7cA select the previous/next buffer.
-       Keyboard macros use cGC-t (cA to start recording, cGC-t )cA to stop, and
-       cGC-t ecA to replay.
+       window, cG2cA/cG3cA split vertically/horizontally, cGpcA/cGncA select the
+       previous/next window, and cGC-pcA/`C-n select the previous/next buffer.
+       Keyboard macros use cGC-k (cA to start recording, cGC-k )cA to stop, and
+       cGC-k ecA to replay.
 
     `Rebind Home Keys`
     
@@ -68220,3 +68224,125 @@ $a
     lscollapse-all(3)lmcollapse-all(3)le, lscollapse-current(3)lmcollapse-current(3)le,
       
     lsMicroEmacs - Supported File TypeslmSupported File Typesle.
+! 9 d
+! 9 dlang
+! 5 %fhook-d-exec
+! 5 %fhook-d-format
+! 5 %fhook-d-lint
+
+cEcENAME cEcA
+
+|%fhook-d-exec
+    %fhook-d-exec - command to execute D files
+|%fhook-d-format
+    %fhook-d-format - formatting command for D files
+|%fhook-d-lint
+    %fhook-d-lint - linting command for D files
+$a
+
+cESYNOPSIS cA
+
+
+    d - D programming language file hook
+    cD%fhook-d-execcA  
+    cD%fhook-d-formatcA  
+    cD%fhook-d-lintcA  
+
+
+cEFILES cA
+
+
+    cDhkd.emfcA - D programming language hook definition  
+    cDd.etfcA - D programming language template file
+    cDd.eafcA - D programming language abbreviation file
+
+cEEXTENSIONS cA
+
+
+    cD.dcA - D file
+
+
+cEMAGIC STRINGS cA
+
+
+    cD-!- D -!-cA
+    
+       MicroEmacs specific tag, recognizes the file as a D source file.
+       D files may be extension-less and are still recognized.
+
+
+cEDESCRIPTION cA
+
+
+    The cDdcA file hook provides simple hilighting of D (Dlang) files,
+    folding, item listing, abbreviations and indentation support.
+    See lshttps://dlang.orglmdlang.orgle for the language reference.
+
+    cDGeneral EditingcA
+    
+       On creating a new file, a new header is automatically included into
+       the file. lstime(2m)lmtime(2m)le is by default enabled, allowing the modification
+       time-stamp to be maintained in the header.
+
+    cDHilightingcA
+    
+       The hilighting features allow keywords, types, comments, strings,
+       characters and Ddoc documentation of the language to be differentiated
+       and rendered in different colors.
+
+    cDAuto LayoutcA
+    
+       The lsindent(2)lmindentation mechanismle is enabled which performs automatic
+       layout of the text. lsrestyle-region(3)lmrestyle-region(3)le and lsrestyle-buffer(3)lmrestyle-buffer(3)le are
+       available to reformat (re-layout) selected sections of the buffer, or
+       the whole buffer, respectively based on the curly braces.
+
+    cDFolding and Information HidingcA
+    
+       Generic folding is enabled within the D files. The folds occur about
+       class, interface, struct, union, enum, template, module and import
+       blocks delimited by curly braces.
+
+      - lscollapse-all(3)lmcollapse-all(3)le - (un)folds all regions in the file, 
+      - lscollapse-current(3)lmcollapse-current(3)le - (un)folds the current region. 
+
+    cDNavigation via Item ListcA
+
+       The D mode offers beside folding as well support for displaying an outline
+       of the functions, classes, interfaces, structs, enums, templates and
+       constructors of the D file for easy navigation using the 
+       lsitem-list(3)lmitem-list(3)le command. 
+
+    cDAbbreviationscA
+
+       The installation comes with a default abbreviation file for D file
+       editing which can be used by writing short abbreviations like
+       cC"ifcA", cC"focA" (for), cC"clcA" (class) or cC"utcA" (unittest) - and then
+       pressing the key-binding for the lsexpand-abbrev-handle(3)lmexpand-abbrev-handle(3)le command.
+       The list of abbreviations can be used interactively in the GUI version of
+       MicroEmacs using the lsabbrev-list(3)lmabbrev-list(3)le command.
+
+    cDExecuting, Formatting and LintingcA
+    
+      cD%fhook-d-execcA - The command to execute the current D file, default
+         is set to cC"dmd \"%f\" -of=%b && ./b"cA where %f represents the file name  
+      cD%fhook-d-formatcA - The command to format the current D file, default  
+         is set to cC"dub run dfmt -q -- -i \"%f\"cA" where %f represents the file name  
+      cD%fhook-d-lintcA - The command to check/lint the current D file, 
+         default is set to cC"dmd -o- -wi \"%f\"cA" 
+    
+      The settings assume that the cCdmdcA compiler and the cCdfmtcA formatter are available
+      via the cCPATHcA environment variable. On Windows you must insert here either the
+      complete cCPATHcA to the cCdmdcA executable or add the folder where this file is to the
+      cCPATHcA variable.
+
+      These global variables should be changed if necessary usually within your cCUSERNAME.emfcA 
+      or the cCmyd.emfcA file. 
+      
+cESEE ALSO cA
+
+
+    lsMicroEmacs - Supported File TypeslmSupported File Typesle,
+    lsexpand-abbrev-handle(3)lmexpand-abbrev-handle(3)le, lsabbrev-list(3)lmabbrev-list(3)le, lscollapse-all(3)lmcollapse-all(3)le, 
+    lscollapse-current(3)lmcollapse-current(3)le, lscompile(3)lmcompile(3)le, lsfind-tag(2)lmfind-tag(2)le, lsfile-exec(3)lmfile-exec(3)le, 
+    lsfile-format(3)lmfile-format(3)le, lsfile-lint(3)lmfile-lint(3)le, lstime(2m)lmtime(2m)le.

@@ -2,7 +2,7 @@
 ;
 ;  Created By    : Detlef Groth, University of Potsdam, Germany
 ;  Created       : Mon Mar 24 11:14:06 2025
-;  Last Modified : <251229.1119>
+;  Last Modified : <261212.0637>
 ;
 ;  Description   : Support for editing language files with generic
 ;                  macros file-exec, file-format and file-lint using the 
@@ -274,6 +274,9 @@ define-macro file-exec
   buffer-init "file-exec"
   set-variable :mouse-word-select "mouse-get-next-line"
   buffer-bind-key return-get-next-line "return"
+  !if &band $system 0x01
+    screen-update
+  !endif
 !emacro
 
 set-variable .fhook-file-exec.name "File Exec"
@@ -283,11 +286,12 @@ set-variable .fhook-file-exec.setup-mask "acfhmw"
 !if &and &sin "h" .fhook-file-exec.setup &band .hilight.flags 0x02
   !iif &not &exi .hilight.file-exec  set-variable .hilight.file-exec &pinc  .hilight.next 1
   0 hilight .hilight.file-exec 2 200                                     $global-scheme
-  hilight .hilight.file-exec   0  "[-_/\\.A-Za-z0-9]+:[0-9]+:[0-9]+"      .scheme.link    
+  hilight .hilight.file-exec   0  "[-_/\\.A-Za-z0-9]+:[0-9]+:[ 0-9]+"      .scheme.link    
   hilight .hilight.file-exec   0  "warning:.+"     .scheme.operator
   hilight .hilight.file-exec   0  "error:.+"       .scheme.error
   hilight .hilight.file-exec   0  "WARNING:.+"     .scheme.operator
   hilight .hilight.file-exec   0  "ERROR:.+"       .scheme.error
+  hilight .hilight.file-exec   0  "Error: .+"      .scheme.error  
 !endif
 
 add-file-hook "*file-exec*" fhook-file-exec
