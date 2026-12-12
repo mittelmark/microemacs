@@ -38,7 +38,7 @@ function hello0 {
     else
         echo "You need more bash programming"
     fi
-     #    while true; do
+    #    while true; do
     #        read -p "Do you want to proceed? (yes/no): " yn
     #        case $yn 
     #        in
@@ -62,8 +62,7 @@ hello2 () {
     echo "Hello Two!"
 }
 
-hello3 () 
-{
+hello3 () {
     echo "Hello Three!"
 }
 
