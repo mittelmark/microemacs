@@ -48,11 +48,11 @@
 #define meYEAR          "09"
 #define meCALYEAR       "2026"
 #define meMONTH         "12"
-#define meDAY           "01"
+#define meDAY           "02"
 #define mePREVIEW       ""
 #define meGITHUB        "github.com/mittelmark/microemacs"
 #define meAUTHOR        "D.Groth"
-#define meRELEASE       "261201"
+#define meRELEASE       "2621202"
 #define meDISPLAY_VERSION meCALYEAR "." meMONTH mePREVIEW
 /* Version information - Date of build */
 #define meDATE          meCALYEAR "/" meMONTH "/" meDAY mePREVIEW
