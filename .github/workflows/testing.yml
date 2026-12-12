@@ -479,8 +479,8 @@ jobs:
       - name: Download winlibs
         shell: cmd
         run: |
-          curl -OL https://github.com/brechtsanders/winlibs_mingw/releases/download/12.2.0-16.0.0-10.0.0-ucrt-r5/winlibs-i686-posix-dwarf-gcc-12.2.0-mingw-w64ucrt-10.0.0-r5.zip
-          unzip -q winlibs-i686-posix-dwarf-gcc-12.2.0-mingw-w64ucrt-10.0.0-r5.zip
+          curl -fOL https://github.com/brechtsanders/winlibs_mingw/releases/download/12.2.0-16.0.0-10.0.0-ucrt-r5/winlibs-i686-posix-dwarf-gcc-12.2.0-mingw-w64ucrt-10.0.0-r5.zip || exit /b 1
+          pwsh -NoProfile -Command "Expand-Archive -LiteralPath 'winlibs-i686-posix-dwarf-gcc-12.2.0-mingw-w64ucrt-10.0.0-r5.zip' -DestinationPath '.' -ErrorAction Stop" || exit /b 1
           echo %CD%\mingw32\bin>>%GITHUB_PATH%
       - name: Build mec (console)
         shell: cmd
