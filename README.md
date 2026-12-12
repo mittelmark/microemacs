@@ -1,5 +1,5 @@
 
-## <img src="jasspa/pixmaps/me_s.png" />  Jasspa MicroEmacs 2009 / [Jasspa MicroEmacs 2026](https://github.com/bjasspa/jasspa)
+## <img src="jasspa/pixmaps/me_s.png" />  Jasspa MicroEmacs 09 / [Jasspa MicroEmacs 2026](https://github.com/bjasspa/jasspa)
 
 [![License](https://img.shields.io/badge/license-GPL2-lightgray.svg)](https://www.gnu.org/licenses/gpl.htm)
 [![Release](https://img.shields.io/github/v/release/mittelmark/microemacs.svg?label=current+release)](https://github.com/mittelmark/microemacs/releases)
@@ -18,16 +18,16 @@
 ![Windows Msys](https://github.com/mittelmark/microemacs/workflows/Binaries%20Windows%20(windows-msys2)/badge.svg)
 ![Windows Cygwin](https://github.com/mittelmark/microemacs/workflows/Binaries%20Windows%20(windows-cygwin)/badge.svg)
 
-__MicroEmacs: Lightweight but powerful extensible terminal and GUI text editor with Emacs like keybindings providing menu support and having an extensible macro language.__
+__MicroEmacs 09: Lightweight but powerful extensible terminal and GUI text editor with Emacs like keybindings providing menu support and having an extensible macro language.__
 
 ![MicroEmacs editing C++ with compiler diagnostics](images/me-cpp-exec.png)
 
 > [!NOTE]
 > New users should consider using [MicroEmacs 2026](https://github.com/bjasspa/jasspa) 
-> which has better support for Unicode in terminals, more modern font support on X11 and as well adds
-> SSL (https) support. New development will take place mainly in the MicroEmacs 26  project.  
+> which is adds as well
+> SSL (https) and better  support . New development will take place mainly in the MicroEmacs 26  project.  
 > Here we will add  mainly smaller improvements and bugfixes.  
-> Currently FreeBSD, Linux 32 bit, Linux kernel 4 builds are only  available  for
+> Currently FreeBSD, Vygwin 32 bit, Linux 32 bit, Linux kernel 4 builds are only  available  for
 > MicroEmacs 09, so the binaries for this project here which you find below.
 
 > [!CAUTION]
@@ -563,6 +563,57 @@ Recent changes in the preview include:
 - Python file checking falls back to the standard-library `py_compile` when
   Ruff and Pylint are unavailable, with diagnostics converted to navigable
   file locations.
+
+## Release: MicroEmacs 09 - v20261201
+
+[Open the complete v20261201](https://github.com/mittelmark/microemacs/releases/tag/v20261201)
+
+This Release adds:
+
+- Improved CUA editing and undo bindings; `C-j` is the CUA prefix and `C-t`
+  restores text transposition.
+- JSON file support with bracket highlighting, linting and formatting through
+  Python tooling.
+- Safe external formatting through a temporary copy, so `file-format` leaves
+  the original buffer unchanged on failure.
+- Console menu and screen redraw fixes after file linting and formatting.
+- UTF-8 spell replacement fixes for umlauts and other multibyte characters,
+  plus automatic installation of missing dictionaries through user setup.
+- German 1996 orthography support and Jupyter Notebook recognition as JSON.
+- Improved build compatibility for older MacOS systems and the full Linux,
+  macOS, FreeBSD and Windows build matrix.
+
+| OS / platform | mecb (terminal) | mewb (GUI) | mecwb (terminal+GUI) |
+|:--|:--:|:--:|:--:|
+| Cygwin 3.3-i686 | [mecb](https://github.com/mittelmark/microemacs/releases/download/v20261201/cygwin-3.3-i686-microemacs09-261201-mecb.zip) | [mewb](https://github.com/mittelmark/microemacs/releases/download/v20261201/cygwin-3.3-i686-microemacs09-261201-mewb.zip) | [mecwb](https://github.com/mittelmark/microemacs/releases/download/v20261201/cygwin-3.3-i686-microemacs09-261201-mecwb.zip) |
+| Cygwin 3.6-x86_64 | [mecb](https://github.com/mittelmark/microemacs/releases/download/v20261201/cygwin-3.6-x86_64-microemacs09-261201-mecb.zip) | [mewb](https://github.com/mittelmark/microemacs/releases/download/v20261201/cygwin-3.6-x86_64-microemacs09-261201-mewb.zip) | [mecwb](https://github.com/mittelmark/microemacs/releases/download/v20261201/cygwin-3.6-x86_64-microemacs09-261201-mecwb.zip) |
+| FreeBSD 14-amd64 | [mecb](https://github.com/mittelmark/microemacs/releases/download/v20261201/freebsd-14-amd64-microemacs09-261201-mecb.zip) | [mewb](https://github.com/mittelmark/microemacs/releases/download/v20261201/freebsd-14-amd64-microemacs09-261201-mewb.zip) | [mecwb](https://github.com/mittelmark/microemacs/releases/download/v20261201/freebsd-14-amd64-microemacs09-261201-mecwb.zip) |
+| FreeBSD 15-amd64 | [mecb](https://github.com/mittelmark/microemacs/releases/download/v20261201/freebsd-15-amd64-microemacs09-261201-mecb.zip) | [mewb](https://github.com/mittelmark/microemacs/releases/download/v20261201/freebsd-15-amd64-microemacs09-261201-mewb.zip) | [mecwb](https://github.com/mittelmark/microemacs/releases/download/v20261201/freebsd-15-amd64-microemacs09-261201-mecwb.zip) |
+| Fedora 28 i686 | [mecb](https://github.com/mittelmark/microemacs/releases/download/v20261201/linux-5-i686-fedora-28-microemacs09-261201-mecb.zip) | [mewb](https://github.com/mittelmark/microemacs/releases/download/v20261201/linux-5-i686-fedora-28-microemacs09-261201-mewb.zip) | [mecwb](https://github.com/mittelmark/microemacs/releases/download/v20261201/linux-5-i686-fedora-28-microemacs09-261201-mecwb.zip) |
+| AlmaLinux 9.9 x86_64 | [mecb](https://github.com/mittelmark/microemacs/releases/download/v20261201/linux-5-x86_64-almalinux-9.9-microemacs09-261201-mecb.zip) | [mewb](https://github.com/mittelmark/microemacs/releases/download/v20261201/linux-5-x86_64-almalinux-9.9-microemacs09-261201-mewb.zip) | [mecwb](https://github.com/mittelmark/microemacs/releases/download/v20261201/linux-5-x86_64-almalinux-9.9-microemacs09-261201-mecwb.zip) |
+| AlmaLinux 9.9 aach64 | [mecb](https://github.com/mittelmark/microemacs/releases/download/v20261201/linux-5-aarch64-almalinux-9.9-microemacs09-261201-mecb.zip) | [mewb](https://github.com/mittelmark/microemacs/releases/download/v20261201/linux-5-aarch64-almalinux-9.9-microemacs09-261201-mewb.zip) | [mecwb](https://github.com/mittelmark/microemacs/releases/download/v20261201/linux-5-aarch64-almalinux-9.9-microemacs09-261201-mecwb.zip) |
+| AlmaLinux 10.3 x86_64 | [mecb](https://github.com/mittelmark/microemacs/releases/download/v20261201/linux-6-x86_64-almalinux-10.3-microemacs09-261201-mecb.zip) | [mewb](https://github.com/mittelmark/microemacs/releases/download/v20261201/linux-6-x86_64-almalinux-10.3-microemacs09-261201-mewb.zip) | [mecwb](https://github.com/mittelmark/microemacs/releases/download/v20261201/linux-6-x86_64-almalinux-10.3-microemacs09-261201-mecwb.zip) |
+| AlmaLinux 10.3 aarch64 | [mecb](https://github.com/mittelmark/microemacs/releases/download/v20261201/linux-6-aarch64-almalinux-10.3-microemacs09-261201-mecb.zip) | [mewb](https://github.com/mittelmark/microemacs/releases/download/v20261201/linux-6-aarch64-almalinux-10.3-microemacs09-261201-mewb.zip) | [mecwb](https://github.com/mittelmark/microemacs/releases/download/v20261201/linux-6-aarch64-almalinux-10.3-microemacs09-261201-mecwb.zip) |
+| Alpine 3.24 x86_64 | [mecb](https://github.com/mittelmark/microemacs/releases/download/v20261201/linux-6-x86_64-alpine-3.24-microemacs09-261201-mecb.zip) | [mewb](https://github.com/mittelmark/microemacs/releases/download/v20261201/linux-6-x86_64-alpine-3.24-microemacs09-261201-mewb.zip) | [mecwb](https://github.com/mittelmark/microemacs/releases/download/v20261201/linux-6-x86_64-alpine-3.24-microemacs09-261201-mecwb.zip) |
+| Debian 10 x86_64 | [mecb](https://github.com/mittelmark/microemacs/releases/download/v20261201/linux-4-x86_64-debian-10-microemacs09-261201-mecb.zip) | [mewb](https://github.com/mittelmark/microemacs/releases/download/v20261201/linux-4-x86_64-debian-10-microemacs09-261201-mewb.zip) | [mecwb](https://github.com/mittelmark/microemacs/releases/download/v20261201/linux-4-x86_64-debian-10-microemacs09-261201-mecwb.zip) |
+| Debian 12 i686 | [mecb](https://github.com/mittelmark/microemacs/releases/download/v20261201/linux-6-i686-debian-12-microemacs09-261201-mecb.zip) | [mewb](https://github.com/mittelmark/microemacs/releases/download/v20261201/linux-6-i686-debian-12-microemacs09-261201-mewb.zip) | [mecwb](https://github.com/mittelmark/microemacs/releases/download/v20261201/linux-6-i686-debian-12-microemacs09-261201-mecwb.zip) |
+| Ubuntu 24.04 x86_64 | [mecb](https://github.com/mittelmark/microemacs/releases/download/v20261201/linux-6-x86_64-ubuntu-24.04-microemacs09-261201-mecb.zip) | [mewb](https://github.com/mittelmark/microemacs/releases/download/v20261201/linux-6-x86_64-ubuntu-24.04-microemacs09-261201-mewb.zip) | [mecwb](https://github.com/mittelmark/microemacs/releases/download/v20261201/linux-6-x86_64-ubuntu-26.04-microemacs09-261201-mecwb.zip) |
+| Ubuntu 24.04 aarch64 | [mecb](https://github.com/mittelmark/microemacs/releases/download/v20261201/linux-6-aarch64-ubuntu-24.04-microemacs09-261201-mecb.zip) | [mewb](https://github.com/mittelmark/microemacs/releases/download/v20261201/linux-6-aarch64-ubuntu-26.04-microemacs09-261201-mewb.zip) | [mecwb](https://github.com/mittelmark/microemacs/releases/download/v20261201/linux-6-aarch64-ubuntu-24.04-microemacs09-261201-mecwb.zip) |
+| Ubuntu 26.04 x86_64 | [mecb](https://github.com/mittelmark/microemacs/releases/download/v20261201/linux-7-x86_64-ubuntu-26.04-microemacs09-261201-mecb.zip) | [mewb](https://github.com/mittelmark/microemacs/releases/download/v20261201/linux-7-x86_64-ubuntu-26.04-microemacs09-261201-mewb.zip) | [mecwb](https://github.com/mittelmark/microemacs/releases/download/v20261201/linux-7-x86_64-ubuntu-26.04-microemacs09-261201-mecwb.zip) |
+| Ubuntu 26.04 aarch64 | [mecb](https://github.com/mittelmark/microemacs/releases/download/v20261201/linux-7-aarch64-ubuntu-26.04-microemacs09-261201-mecb.zip) | [mewb](https://github.com/mittelmark/microemacs/releases/download/v20261201/linux-7-aarch64-ubuntu-26.04-microemacs09-261201-mewb.zip) | [mecwb](https://github.com/mittelmark/microemacs/releases/download/v20261201/linux-7-aarch64-ubuntu-26.04-microemacs09-261201-mecwb.zip) |
+| macOS 26 Apple silicon | [mecb](https://github.com/mittelmark/microemacs/releases/download/v20261201/macos-26-arm64-microemacs09-261201-mecb.zip) | [mewb](https://github.com/mittelmark/microemacs/releases/download/v20261201/macos-26-arm64-microemacs09-261201-mewb.zip) | [mecwb](https://github.com/mittelmark/microemacs/releases/download/v20261201/macos-26-arm64-microemacs09-261201-mecwb.zip) |
+| macOS 26 Intel | [mecb](https://github.com/mittelmark/microemacs/releases/download/v20261201/macos-26-x86_64-microemacs09-261201-mecb.zip) | [mewb](https://github.com/mittelmark/microemacs/releases/download/v20261201/macos-26-x86_64-microemacs09-261201-mewb.zip) | [mecwb](https://github.com/mittelmark/microemacs/releases/download/v20261201/macos-26-x86_64-microemacs09-261201-mecwb.zip) |
+| Windows MSYS2 Unix terminal (ucrt64) | [mecb](https://github.com/mittelmark/microemacs/releases/download/v20261201/windows-msysunix-ucrt64-microemacs09-20261201-mecb.zip) | — | — | [sha256](https://github.com/mittelmark/microemacs/releases/download/v20261201/windows-msysunix-ucrt64-microemacs09-20261201.sha256) |
+| Native Windows UCRT64/MinGW | [mecb](https://github.com/mittelmark/microemacs/releases/download/v20261201/windows-mingw-ucrt64-microemacs09-261201-mecb.zip) | [mewb](https://github.com/mittelmark/microemacs/releases/download/v20261201/windows-mingw-ucrt64-microemacs09-261201-mewb.zip) | combined archive not published |
+
+**Linux AppImages for x86_64 and AArch64:**
+
+- [Intel, Kernel 6: Ubuntu 22 / Debian 11-13](https://github.com/mittelmark/microemacs/releases/download/v20261201/Jasspa_MicroEmacs09_20261201_ubuntu-22.04_x86_64.AppImage)
+- [Intel, Kernel 6: Ubuntu 24 / Debian 11-13](https://github.com/mittelmark/microemacs/releases/download/v20261201/Jasspa_MicroEmacs09_20261201_ubuntu-24.04_x86_64.AppImage)
+- [Intel, Kernel 7: Ubuntu 26 / Debian 11-13](https://github.com/mittelmark/microemacs/releases/download/v20261201/Jasspa_MicroEmacs09_20261201_ubuntu-26.04_x86_64.AppImage)
+- [AArch64, kernel 6: Ubuntu 22](https://github.com/mittelmark/microemacs/releases/download/v20261201/Jasspa_MicroEmacs09_20261201_ubuntu-22.04-arm_aarch64.AppImage)
+- [AArch64, kernel 6: Ubuntu 24](https://github.com/mittelmark/microemacs/releases/download/v20261201/Jasspa_MicroEmacs09_20261201_ubuntu-24.04-arm_aarch64.AppImage)
+- [AArch64, kernel 7: Ubuntu 26](https://github.com/mittelmark/microemacs/releases/download/v20261201/Jasspa_MicroEmacs09_20261201_ubuntu-26.04-arm_aarch64.AppImage)
 
 ## Download Prebuilt MicroEmacs Executables (v09.12.26)
 
