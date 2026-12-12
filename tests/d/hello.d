@@ -1,9 +1,12 @@
-// You know what's coming...
 module hello;
-
 import std.stdio;
+// You know what's coming...
 
-// args is optional
-void main(string[] args) {
-    writeln("Hello, World!");
+// check with file-exec for an error if return is commented
+// check with file-lint for a warning about not returning int if return is commented out
+// check with file-format for indentation fix
+int main(string[] args)
+{
+      writefln("Hello World!");
+    return (0);
 }

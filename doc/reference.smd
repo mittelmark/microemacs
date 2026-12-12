@@ -34268,12 +34268,12 @@ $a
   >  In CUA mode, `F12` opens Save As (`A-C-s` is an alternative where
      available). `F4` runs Diff Changes, `F5` Compile, `F7` Spell Buffer,
      `F8` Notes, and `F10` or `C-F10` opens the File Browser. Window and
-     buffer navigation use `C-t` followed by `0` through `7` in both
+     buffer navigation use `C-k` followed by `0` through `3` in both
      terminal and window versions: `0` deletes a window, `1` keeps one
-     window, `2`/`3` split vertically/horizontally, `4`/`5` select the
-     previous/next window, and `6`/`7` select the previous/next buffer.
-     Keyboard macros use `C-t (` to start recording, `C-t )` to stop, and
-     `C-t e` to replay.
+     window, `2`/`3` split vertically/horizontally, `p`/`n` select the
+     previous/next window, and `C-p`/`C-n select the previous/next buffer.
+     Keyboard macros use `C-k (` to start recording, `C-k )` to stop, and
+     `C-k e` to replay.
 
   `Rebind Home Keys`
   
@@ -58552,9 +58552,9 @@ $a
   __Executing, Formatting and Linting__
   
   > __%fhook-d-exec__ - The command to execute the current D file, default
-       is set to _"dmd \"%f\" -of %b && %b"_ where %f represents the file name  
+       is set to _"dmd \"%f\" -of=%b && ./b"_ where %f represents the file name  
   > __%fhook-d-format__ - The command to format the current D file, default  
-       is set to _"dfmt \"%f\"_" where %f represents the file name  
+       is set to _"dub run dfmt -q -- -i \"%f\"_" where %f represents the file name  
   > __%fhook-d-lint__ - The command to check/lint the current D file, 
        default is set to _"dmd -o- -wi \"%f\"_" 
   

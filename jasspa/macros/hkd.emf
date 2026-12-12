@@ -211,11 +211,21 @@ set-variable .fhook-d.item-list-r10 "Dtor \ecB\\2\ecA"
 
 ; Tools
 !if &not &seq &which "dmd" "ERROR"
-    set-variable %fhook-d-lint  "dmd -o- -wi \"%f\""
-    set-variable %fhook-d-exec  "dmd \"%f\" -of %b && %b"
-    !if &not &seq &which "dfmt" "ERROR"
-        set-variable %fhook-d-format "dfmt \"%f\""
-    !endif
+  0 define-macro fhook-d-replace
+    fhook-generic-replace "(\\([0-9]+\\)):" ":\\1:"
+  !emacro
+  
+  set-variable %fhook-d-lint  "dmd -o- -wi \"%f\""
+  !if &seq $platform "win32"
+    set-variable %fhook-d-exec  "dmd \"%f\" -of=%b 2>&1 && .\\%b"
+  !else
+    set-variable %fhook-d-exec  "dmd \"%f\" -of=%b 2>&1 && ./%b"
+  !endif
+  !if &not &seq &which "dub" "ERROR"
+    set-variable %fhook-d-format "dub run dfmt -q -- -i \"%f\""
+  !elif &not &seq &which "astyle" "ERROR"
+    set-variable %fhook-d-format &spr "astyle --indent=spaces=%d \"%%f\"" 4 ; $buffer-indent-width
+  !endif
 !endif
 
 ; End of buffer-init
