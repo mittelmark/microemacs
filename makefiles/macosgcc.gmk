@@ -2,9 +2,12 @@
 #
 #version=261102-preview1
 VERSION := $(shell awk '/^.define meRELEASE/ { gsub(/"/,"",$$3); print $$3 }' src/evers.h)
+CC=gcc-mp-15
+ifeq (,$(shell command -v gcc-mp-15 2>/dev/null))
 CC=gcc-11
 ifeq (,$(shell command -v gcc-11 2>/dev/null))
 CC=cc
+endif
 endif
 MAKE=make
 ##MAKE=/usr/local/opt/make/libexec/gnubin/make
@@ -20,6 +23,9 @@ app=mecb
 PKG_CONFIG ?= pkg-config
 ifneq ($(wildcard /opt/X11/lib/pkgconfig),)
 export PKG_CONFIG_PATH := /opt/X11/lib/pkgconfig:$(PKG_CONFIG_PATH)
+endif
+ifneq ($(wildcard /opt/local/lib/pkgconfig),)
+export PKG_CONFIG_PATH := /opt/local/lib/pkgconfig:$(PKG_CONFIG_PATH)
 endif
 XFT=0
 XFTDIR=

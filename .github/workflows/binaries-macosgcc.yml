@@ -21,11 +21,18 @@ jobs:
            echo `uname -a`
            uname -r
            echo "shell=${SHELL}"
-           brew install xquartz
-           brew install make
-           brew install coreutils
-           brew install pkg-config freetype fontconfig
-           echo "PKG_CONFIG_PATH=/opt/X11/lib/pkgconfig:/opt/homebrew/lib/pkgconfig:/usr/local/lib/pkgconfig" >> $GITHUB_ENV
+           if [[ "${{ matrix.os }}" == *"-intel" ]]; then
+              bash bin/install-macports.sh
+              brew install xquartz
+              export PATH=/opt/local/bin:/opt/local/sbin:$PATH
+              echo "PKG_CONFIG_PATH=/opt/local/lib/pkgconfig:/opt/X11/lib/pkgconfig" >> $GITHUB_ENV
+           else
+              brew install xquartz
+              brew install make
+              brew install coreutils
+              brew install pkg-config freetype fontconfig
+              echo "PKG_CONFIG_PATH=/opt/X11/lib/pkgconfig:/opt/homebrew/lib/pkgconfig:/usr/local/lib/pkgconfig" >> $GITHUB_ENV
+           fi
            if [[ "${{ matrix.os }}" == "macos-13" ]]; then
               export PATH=/usr/local/opt/make/libexec/gnubin/:$PATH
               export PATH=/usr/local/opt/coreutils/libexec/gnubin:$PATH
@@ -33,17 +40,13 @@ jobs:
               echo "VRS=$VRS" >> $GITHUB_ENV
               echo "GCC=gcc-12" >> $GITHUB_ENV
            elif [[ "${{ matrix.os }}" == "macos-15-intel" ]]; then
-              export PATH=/usr/local/opt/make/libexec/gnubin/:$PATH
-              export PATH=/usr/local/opt/coreutils/libexec/gnubin:$PATH
               export VRS=`awk '/^.define meRELEASE/ { gsub(/"/,"",$3); print $3 }' src/evers.h`
               echo "VRS=$VRS" >> $GITHUB_ENV
-              echo "GCC=gcc-15" >> $GITHUB_ENV
+              echo "GCC=gcc-mp-15" >> $GITHUB_ENV
            elif [[ "${{ matrix.os }}" == "macos-26-intel" ]]; then
-              export PATH=/usr/local/opt/make/libexec/gnubin/:$PATH
-              export PATH=/usr/local/opt/coreutils/libexec/gnubin:$PATH
               export VRS=`awk '/^.define meRELEASE/ { gsub(/"/,"",$3); print $3 }' src/evers.h`
               echo "VRS=$VRS" >> $GITHUB_ENV
-              echo "GCC=gcc-15" >> $GITHUB_ENV
+              echo "GCC=gcc-mp-15" >> $GITHUB_ENV
            elif [[ "${{ matrix.os }}" == "macos-13-xlarge" ]]; then
               export PATH=/usr/local/opt/make/libexec/gnubin/:$PATH
               export PATH=/usr/local/opt/coreutils/libexec/gnubin:$PATH

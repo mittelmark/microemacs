@@ -89,12 +89,12 @@ PRGLIBS  = -lz
 endif
 
 #
-# The Xlib are located in /opt/X11 for XQuartz.* .
+# The Xlib are located in /opt/X11 for XQuartz or /opt/local for MacPorts.
 #
 #ifeq "$(strip $(shell uname -m))" "x86_64"
 #WINDOW_LIBS = $(MAKEWINLIBS) -L/usr/X11R6/lib64 -lX11
 #else
-WINDOW_LIBS = $(MAKEWINLIBS) -L/opt/X11/lib -lX11
+WINDOW_LIBS = $(MAKEWINLIBS) -L/opt/local/lib -L/opt/X11/lib -lX11
 #endif
 #
 # libXft TrueType support for mew (off by default, enable with XFT=1).
@@ -104,6 +104,9 @@ PKG_CONFIG ?= pkg-config
 ifneq ($(wildcard /opt/X11/lib/pkgconfig),)
 export PKG_CONFIG_PATH := /opt/X11/lib/pkgconfig:$(PKG_CONFIG_PATH)
 endif
+ifneq ($(wildcard /opt/local/lib/pkgconfig),)
+export PKG_CONFIG_PATH := /opt/local/lib/pkgconfig:$(PKG_CONFIG_PATH)
+endif
 ifeq "$(XFT)" "1"
 XFT_DEFS = -DMEOPT_XFT=1 $(shell $(PKG_CONFIG) --cflags xft)
 XFT_LIBS = $(shell $(PKG_CONFIG) --libs xft)
@@ -111,17 +114,17 @@ endif
 #
 # Preference now is to use "ncurses" rather than "termcap", figure out if ncurses is avaiable or if we must fall back to termcap.
 #
-CONSOLE_LIBS  = -lncurses
+CONSOLE_LIBS  = -L/opt/local/lib -lncurses
 CONSOLE_DEFS  = -D_USE_NCURSES
 
 ifeq "$(BTYP)" "c"
 BTYP_CDF = $(CONSOLE_DEFS) -D_ME_CONSOLE
 BTYP_LIB = $(CONSOLE_LIBS)
 else ifeq "$(BTYP)" "w"
-BTYP_CDF = $(MAKEWINDEFS) $(XFT_DEFS) -D_ME_WINDOW -I/opt/X11/include
+BTYP_CDF = $(MAKEWINDEFS) $(XFT_DEFS) -D_ME_WINDOW -I/opt/local/include -I/opt/X11/include
 BTYP_LIB = $(WINDOW_LIBS) $(XFT_LIBS)
 else
-BTYP_CDF = $(CONSOLE_DEFS) $(MAKEWINDEFS) $(XFT_DEFS) -D_ME_CONSOLE -D_ME_WINDOW -I/opt/X11/include
+BTYP_CDF = $(CONSOLE_DEFS) $(MAKEWINDEFS) $(XFT_DEFS) -D_ME_CONSOLE -D_ME_WINDOW -I/opt/local/include -I/opt/X11/include
 BTYP_LIB = $(CONSOLE_LIBS) $(WINDOW_LIBS) $(XFT_LIBS)
 BTYP     = cw
 endif
