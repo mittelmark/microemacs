@@ -92,7 +92,9 @@ jobs:
         run: |
           if [[ "${{ matrix.platform }}" == *"-intel" ]]; then
             bash bin/install-macports.sh
-            echo "/opt/local/bin:/opt/local/sbin" >> "$GITHUB_PATH"
+            brew install xquartz
+            echo "/opt/local/bin" >> "$GITHUB_PATH"
+            echo "/opt/local/sbin" >> "$GITHUB_PATH"
             echo "PKG_CONFIG_PATH=/opt/local/lib/pkgconfig:/opt/X11/lib/pkgconfig" >> "$GITHUB_ENV"
           else
             brew install xquartz make coreutils pkg-config freetype fontconfig

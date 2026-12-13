@@ -23,7 +23,10 @@ jobs:
            echo "shell=${SHELL}"
            if [[ "${{ matrix.os }}" == *"-intel" ]]; then
               bash bin/install-macports.sh
+              brew install xquartz
               export PATH=/opt/local/bin:/opt/local/sbin:$PATH
+              echo "/opt/local/bin" >> $GITHUB_PATH
+              echo "/opt/local/sbin" >> $GITHUB_PATH
               echo "PKG_CONFIG_PATH=/opt/local/lib/pkgconfig:/opt/X11/lib/pkgconfig" >> $GITHUB_ENV
            else
               brew install xquartz
