@@ -23,7 +23,6 @@ jobs:
            echo "shell=${SHELL}"
            if [[ "${{ matrix.os }}" == *"-intel" ]]; then
               bash bin/install-macports.sh
-              brew install xquartz
               export PATH=/opt/local/bin:/opt/local/sbin:$PATH
               echo "PKG_CONFIG_PATH=/opt/local/lib/pkgconfig:/opt/X11/lib/pkgconfig" >> $GITHUB_ENV
            else
@@ -43,6 +42,7 @@ jobs:
               export VRS=`awk '/^.define meRELEASE/ { gsub(/"/,"",$3); print $3 }' src/evers.h`
               echo "VRS=$VRS" >> $GITHUB_ENV
               echo "GCC=gcc-mp-15" >> $GITHUB_ENV
+              echo "MACOSX_DEPLOYMENT_TARGET=10.15" >> $GITHUB_ENV
            elif [[ "${{ matrix.os }}" == "macos-26-intel" ]]; then
               export VRS=`awk '/^.define meRELEASE/ { gsub(/"/,"",$3); print $3 }' src/evers.h`
               echo "VRS=$VRS" >> $GITHUB_ENV
@@ -107,6 +107,17 @@ jobs:
           for b in *-mecb.bin; do
             echo "== $b"
             "./$b" -V
+          done
+
+      - name: Verify macOS deployment metadata
+        if: matrix.os == 'macos-15-intel'
+        run: |
+          test "${MACOSX_DEPLOYMENT_TARGET}" = "10.15"
+          for b in *-mecb.bin *-mewb.bin *-mecwb.bin; do
+            test -f "$b"
+            echo "== $b"
+            otool -L "$b"
+            vtool -show-build "$b" | grep -E 'platform MACOS|minos 10\.15'
           done
         
       - name: make brew package

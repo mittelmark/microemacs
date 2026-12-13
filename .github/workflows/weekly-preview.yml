@@ -39,6 +39,13 @@ jobs:
             compiler: gcc-15
             artifact_prefix: macos-
             test_binary: src/.macosgcc-release-mec/mec
+          - platform: macos-15-intel
+            runner: macos-15-intel
+            family: macos
+            makefile: makefiles/macosgcc.gmk
+            compiler: gcc-15
+            artifact_prefix: macos-
+            test_binary: src/.macosgcc-release-mec/mec
           - platform: macos-26-arm64
             runner: macos-26
             family: macos
@@ -85,7 +92,6 @@ jobs:
         run: |
           if [[ "${{ matrix.platform }}" == *"-intel" ]]; then
             bash bin/install-macports.sh
-            brew install xquartz
             echo "/opt/local/bin:/opt/local/sbin" >> "$GITHUB_PATH"
             echo "PKG_CONFIG_PATH=/opt/local/lib/pkgconfig:/opt/X11/lib/pkgconfig" >> "$GITHUB_ENV"
           else
@@ -108,12 +114,29 @@ jobs:
           if [[ "${{ matrix.platform }}" == *"-intel" ]]; then
             compiler=gcc-mp-15
           fi
-          make -f "${{ matrix.makefile }}" mec mew mecw mecb mewb mecwb CC="${compiler}"
+          if [[ "${{ matrix.platform }}" == "macos-15-intel" ]]; then
+            export MACOSX_DEPLOYMENT_TARGET=10.15
+            echo "MACOSX_DEPLOYMENT_TARGET=10.15" >> "$GITHUB_ENV"
+          fi
+          make -f "${{ matrix.makefile }}" mec mew mecw mecb mewb mecwb CC="${compiler}" MACOSX_DEPLOYMENT_TARGET="${MACOSX_DEPLOYMENT_TARGET:-}"
 
       - name: Smoke-test standalone terminal executable
         run: |
           for binary in ${{ matrix.artifact_prefix }}*microemacs09-*-mecb.bin; do
             "./$binary" -V
+          done
+
+      - name: Verify macOS deployment metadata
+        if: matrix.platform == 'macos-15-intel'
+        run: |
+          test "${MACOSX_DEPLOYMENT_TARGET:-}" = "10.15"
+          for binary in ${{ matrix.artifact_prefix }}*microemacs09-*-mecb.bin \
+                         ${{ matrix.artifact_prefix }}*microemacs09-*-mewb.bin \
+                         ${{ matrix.artifact_prefix }}*microemacs09-*-mecwb.bin; do
+            test -f "$binary"
+            echo "== $binary"
+            otool -L "$binary"
+            vtool -show-build "$binary" | grep -E 'platform MACOS|minos 10\.15'
           done
 
       - name: Run basic regression tests
