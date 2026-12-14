@@ -34254,11 +34254,11 @@ $a
      emulate another editor/program; this is done by executing a macro file
      at start-up. An emulation macro file should contain the macro code
      required to simulate the environment of the other editor. MicroEmacs
-     2009 is released with four emulation modes, GNU Emacs (see macro file
+     2009 is released with five emulation modes, GNU Emacs (see macro file
      `meemacs.emf`), CUA (Windows style key bindings and interface, see
-     `mecua.emf`), MicroEmacs v3.8 (`meme3_8.emf`) and NEdit v5 which is at
-     best a demonstration of what can be achieved via the emulation support
-     (defined in `menedit.emf`). See [Compatibility](Compatibility(2)) for more information on
+     `mecua.emf`), Nano (`menano.emf`), MicroEmacs v3.8 (`meme3_8.emf`) and
+     NEdit v5 which is at best a demonstration of what can be achieved via
+     the emulation support (defined in `menedit.emf`). See [Compatibility](Compatibility(2)) for more information on
      emulation.
 
   >  Restart the editor after changing the emulation to activate its key
@@ -34271,9 +34271,36 @@ $a
      buffer navigation use `C-k` followed by `0` through `3` in both
      terminal and window versions: `0` deletes a window, `1` keeps one
      window, `2`/`3` split vertically/horizontally, `p`/`n` select the
-     previous/next window, and `C-p`/`C-n select the previous/next buffer.
+     previous/next window, and `C-p`/`C-n` select the previous/next buffer.
      Keyboard macros use `C-k (` to start recording, `C-k )` to stop, and
      `C-k e` to replay.
+
+  >  The main CUA editing commands are `C-a` select all, `C-b` expand
+     abbreviation, `C-c` copy, `C-f` incremental search, `C-g` goto line,
+     `C-h` query replace, `C-n` new buffer, `C-o` open file, `C-r` reverse
+     incremental search, `C-s` save, `C-v` paste, `C-x` cut, `C-y` redo,
+     `C-z` undo, and `C-q` quit. `A-x` executes a named command; `C-d` is
+     an additional execute-command binding. `C-k f` inserts a file,
+     `C-k i` fills a paragraph, `C-k t` toggles the toolbar,
+     `C-k s` toggles whitespace display, and `A-m`/`A-g` set/goto a
+     bookmark.
+
+  >  In Nano emulation, `C-o` writes the current file, `C-r` reads/open
+     a file, `C-x` exits, `C-w` searches, `C-k` cuts to end of line,
+     `C-u` uncuts/pastes, `C-a`/`C-e` go to the start/end of line,
+     `C-p`/`C-n` move up/down, `C-b`/`C-f` move left/right,
+     `C-y`/`C-v` page up/down, `C-_` goes to a line, `C-g` displays help,
+     `C-t` checks the current word, and `C-c` displays buffer position.
+     `A-u`/`A-e` undo/redo and `A-r` starts query replace.
+     `C-/` supplies a numeric argument. `Esc 0` closes the current window,
+     `Esc 1` keeps only the current window. `Esc up`/`Esc down` grow/shrink the
+     window vertically, while `Esc +`/`Esc -` grow/shrink it horizontally.
+     `Esc (` starts recording a keyboard macro and `Esc )` stops recording.
+     `Esc n` selects the next buffer and `Esc p` selects the previous buffer.
+     `Esc left` and `Esc right` select the previous/next window.
+     `C-g` and `Esc h` open the Nano emulation help page.
+     `C-c` cancels a command or prompt in Nano emulation; `Esc Esc` is also
+     accepted as an abort sequence.
 
   `Rebind Home Keys`
   
@@ -58573,4 +58600,75 @@ $a
   [expand-abbrev-handle(3)](expand-abbrev-handle(3)), [abbrev-list(3)](abbrev-list(3)), [collapse-all(3)](collapse-all(3)), 
   [collapse-current(3)](collapse-current(3)), [compile(3)](compile(3)), [find-tag(2)](find-tag(2)), [file-exec(3)](file-exec(3)), 
   [file-format(3)](file-format(3)), [file-lint(3)](file-lint(3)), [time(2m)](time(2m)).
+!! me-id: m2nar013
+! 2 nanoEmulation
+## NANO EMULATION
+
+
+  GNU nano emulation provides a Nano-style subset of key bindings in
+  MicroEmacs. Select **Nano** in the Emulation setting of `user-setup` and
+  restart MicroEmacs.
+
+
+## FILE AND SEARCH
+
+
+  `C-o` - Write the current buffer to its file.
+  `C-r` - Open and switch to another file.
+  `C-x` - Exit the current special/window context or quit MicroEmacs.
+  `C-w` - Search forward.
+  `C-\` - Query replace.
+  `C-_` - Go to a line.
+
+
+## CURSOR MOVEMENT
+
+
+  `C-b` / `C-f` - Move left/right.
+  `C-p` / `C-n` - Move up/down.
+  `C-a` / `C-e` - Move to start/end of the current line.
+  `C-y` / `C-v` - Scroll up/down.
+  `C-left` / `C-right` - Move by word.
+  `C-up` / `C-down` - Move by paragraph.
+
+
+## EDITING
+
+
+  `C-k` - Cut the current line or selected region.
+  `C-u` - Uncut (yank) text.
+  `A-u` / `A-e` - Undo/redo.
+  `C-space` - Set the mark.
+  `C-/` - Enter a numeric argument.
+  `C-t` - Execute the Nano command prompt.
+  `C-c` - Cancel a command or prompt.
+  `Esc Esc` - Alternate abort sequence.
+
+
+## WINDOWS AND BUFFERS
+
+
+  `Esc 0` - Close the current window.
+  `Esc 1` - Keep only the current window.
+  `Esc 2` - Split vertically.
+  `Esc 4` - Split horizontally.
+  `Esc up` / `Esc down` - Grow/shrink the current window vertically.
+  `Esc +` / `Esc -` - Grow/shrink the current window horizontally.
+  `Esc n` / `Esc p` - Select the next/previous buffer.
+
+
+## MACROS AND HELP
+
+
+  `Esc (` - Start recording a keyboard macro.
+  `Esc )` - End keyboard macro recording.
+  `Esc ;` - Execute the recorded keyboard macro.
+  `C-g` / `Esc h` - Display this Nano emulation help page.
+  `Esc \`` - Open the Nano OSD menu.
+
+
+## SEE ALSO
+
+  [Emulation](Emulation(3)), [Compatibility](Compatibility(2)),
+  [Keyboard Macros](KeyboardMacros(2)), [Window](Window(2)).
 !! me-id: meende

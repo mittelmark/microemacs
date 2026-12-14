@@ -35,8 +35,8 @@ set-variable %scrollb-value "|0|0x13e|0x1be|0x13f|0x1bf|"
 ; Get a list of schemes
 0 exec-file "schemes"
 ; Implemented Emulation modes
-set-variable %emulate-names "|<No Emulation>|GNU Emacs|CUA (Windows Style)|MicroEmacs v3.8|NEdit v5|"
-set-variable %emulate-value "||emacs|cua|me3_8|nedit|"
+set-variable %emulate-names "|<No Emulation>|GNU Emacs|CUA (Windows Style)|Nano|MicroEmacs v3.8|NEdit v5|"
+set-variable %emulate-value "||emacs|cua|nano|me3_8|nedit|"
 ; List of available mouse bindings
 set-variable %user-mouse-bname "|<not bound>|Drag region|Copy Rectangle|Kill Rectangle|Select Word|Default Pan|MS Pan|Find Buffer|Find Link|Find Tag|Find ME Help|Undo|No Move Yank|Replace Yank|Move to Yank|Reyank|Rectangle Yank|Collapse Current|Collapse All|Main Menu|Context Menu|"
 set-variable %user-mouse-bpick "||mouse-pick-type1|mouse-pick-rectangle|mouse-pick-rectangle|mouse-pick-type1|mouse-pan-pick|mouse-mspan-pick|void|mouse-pick-find-link|void|void|mouse-keepcl|||void|void|mouse-keepcl|void|void|||"
