@@ -196,7 +196,7 @@ __Main features - Pros:__
 - Windows, Windows Cygwin, Linux, macOS and FreeBSD versions all working the same file
 - inbuild help system
 - single file install (2.5MB-4MB file size)
-- Emacs like (default) or CUA key bindings available
+- Emacs-like (default), CUA, and Nano key emulation available
 - extensible programming language
 - themes, customizations, templates, snippets menu or GUI accessible
 - for its size the text editor with most features without being bloated
