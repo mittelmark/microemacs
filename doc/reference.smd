@@ -34254,9 +34254,10 @@ $a
      emulate another editor/program; this is done by executing a macro file
      at start-up. An emulation macro file should contain the macro code
      required to simulate the environment of the other editor. MicroEmacs
-     2009 is released with five emulation modes, GNU Emacs (see macro file
+     2009 is released with six emulation modes, GNU Emacs (see macro file
      `meemacs.emf`), CUA (Windows style key bindings and interface, see
-     `mecua.emf`), Nano (`menano.emf`), MicroEmacs v3.8 (`meme3_8.emf`) and
+     `mecua.emf`), Nano (`menano.emf`), Vim (`mevim.emf`),
+     MicroEmacs v3.8 (`meme3_8.emf`) and
      NEdit v5 which is at best a demonstration of what can be achieved via
      the emulation support (defined in `menedit.emf`). See [Compatibility](Compatibility(2)) for more information on
      emulation.
@@ -58671,4 +58672,99 @@ $a
 
   [Emulation](Emulation(3)), [Compatibility](Compatibility(2)),
   [Keyboard Macros](KeyboardMacros(2)), [Window](Window(2)).
+!! me-id: m2nar014
+! 2 vimEmulation
+## VIM EMULATION
+
+
+  Vim emulation provides a small, intentional subset of Vim-style normal
+  editing and Ex commands. Select **Vim** in the Emulation setting of
+  `user-setup` and restart MicroEmacs.
+
+
+## MODES
+
+
+  Normal mode uses MicroEmacs read-only view mode and protects the buffer
+  from accidental text insertion.
+
+  `i` - Enter Edit mode before the cursor.
+  `I` - Enter Edit mode at the beginning of the line.
+  `a` - Enter Edit mode after the cursor.
+  `A` - Enter Edit mode at the end of the line.
+
+  `Esc Esc` - Return from Edit mode to Normal mode.
+
+  In Edit mode, `h/j/k/l` and other printable keys are entered normally.
+
+
+## NORMAL NAVIGATION
+
+
+  `h` - Move left.
+  `j` - Move down.
+  `k` - Move up.
+  `l` - Move right.
+  `^` - Move to the beginning of the line.
+  `$` - Move to the end of the line.
+  `g` - Move to the beginning of the buffer.
+  `G` - Move to the end of the buffer.
+  `r` - Replace the character under the cursor.
+  `w` / `b` / `e` - Move by words.
+  `H` / `M` / `L` - Move to top/middle/bottom of the window.
+  `D` / `C` - Delete/change to the end of the line.
+  `o` / `O` - Open a line below/above and enter Edit mode.
+  `n` / `N` - Repeat search forward/backward.
+  `C-d` / `C-u` - Move down/up by ten lines.
+  `C-r` - Redo.
+  `R` - Enter Replace/overwrite mode.
+  `s` - Substitute the character under the cursor.
+  `S` - Substitute the current line.
+  `J` - Join the current line with the next line.
+  `z` - Toggle the collapse/fold at the cursor.
+  `y` - Yank/copy the current line.
+  `p` / `P` - Paste after/before the cursor.
+  `C-r` - Redo.
+  `R` - Enter overwrite/Replace mode.
+  `s` - Substitute the character under the cursor.
+  `S` - Substitute the current line.
+  `J` - Join the current line with the next line.
+  `x` - Delete the character under the cursor.
+  `u` - Undo the last change.
+
+
+## EX COMMANDS
+
+
+  `Esc :` or `:` - Open the Vim command prompt.
+  `Esc x` or `A-x` - Open the MicroEmacs named-command prompt.
+  Printable characters can be typed in the Ex prompt and `Esc x` command
+  prompt. Tab provides completion; `Esc Esc` or `C-g` cancels input.
+
+  `w` - Save the current buffer.
+  `q` - Quit if the buffer has no unsaved changes.
+  `q!` - Quit without saving.
+  `wq` - Save and quit.
+  `e` - Open a file.
+  `help` - Open this help page.
+  `bdel` / `bdelete` / `bd` - Delete the current buffer.
+  `bnext` / `bn` - Switch to the next file buffer.
+  `bprevious` / `bp` - Switch to the previous file buffer.
+  `ls` - List buffers.
+  `split` / `sp` - Split vertically.
+  `vsplit` / `vsp` - Split horizontally.
+  `qa` - Quit all.
+  `xa` - Save all and quit.
+  `x` - Save and quit, alias for `wq`.
+  `only` - Keep only the current window.
+  Pressing Enter without a command repeats the last Ex command.
+
+  Temporary buffers named `*scratch*` and `*session_tmp*` are skipped by
+  `bnext` and `bprevious`.
+
+
+## SEE ALSO
+
+  [Emulation](Emulation(3)), [Compatibility](Compatibility(2)),
+  [Window](Window(2)), [Buffers](Buffers(2)).
 !! me-id: meende

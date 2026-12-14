@@ -1,0 +1,403 @@
+; -!- emf -!-
+; This is part of the JASSPA MicroEmacs macro files
+; Copyright (C) 2026 JASSPA (www.jasspa.com)
+; See the file me.emf for copying and conditions.
+;
+; Synopsis:    Vim key emulation - view/normal navigation and minimal Ex commands
+
+define-macro previous-buffer
+  &neg @# next-buffer
+!emacro
+
+define-macro vim-execute
+  vim-release-navigation
+  set-variable #l0 @ml19 "Vim command" %vim-last-command "|bdel|bdelete|bd|bn|bp|bnext|bprevious|e|help|ls|q|qa|q!|sp|split|vsp|vsplit|only|w|wq|x|xa|"
+  !if &seq #l0 ""
+    set-variable #l0 %vim-last-command
+  !endif
+  !if &not &seq #l0 ""
+    set-variable %vim-last-command #l0
+  !endif
+  !if &seq #l0 "w"
+    save-buffer
+    !elif &lfi "|q|qa|" #l0
+    !if &bmod "edit"
+      ml-write "[No write since last change]"
+    !else
+      save-buffers-exit-emacs
+    !endif
+    !elif &lfi "|wq|x|" #l0
+    save-buffer
+    save-buffers-exit-emacs
+    !elif &seq #l0 "xa"
+      save-buffers-exit-emacs
+  !elif &seq #l0 "q!"
+    -1 buffer-mode "edit"
+    quick-exit
+  !elif &seq #l0 "e"
+    find-file
+  !elif &lfi "|bnext|bn|" #l0
+    vim-next-buffer
+  !elif &lfi "|bprevious|bp|" #l0
+    vim-previous-buffer
+  !elif &lfi "|bdelete|bdel|bd|" #l0
+    delete-buffer $buffer-bname
+  !elif &seq #l0 "ls"
+    list-buffers
+  !elif &lfi "|split|sp|" #l0
+    split-window-vertically
+  !elif &lfi "|vsplit|vsp|" #l0
+    split-window-horizontally
+  !elif &seq #l0 "only"
+    delete-other-windows
+  !elif &seq #l0 "help"
+    help-item "vimEmulation"
+  !else
+    ml-write &spr "[Unknown Vim command \"%s\"]" #l0
+  !endif
+  vim-enter-navigation
+!emacro
+
+define-macro vim-release-navigation
+  !force global-unbind-key "h"
+  !force global-unbind-key "j"
+  !force global-unbind-key "k"
+  !force global-unbind-key "l"
+  !force global-unbind-key "^"
+  !force global-unbind-key "$"
+  !force global-unbind-key "G"
+  !force global-unbind-key "g g"
+  !force global-unbind-key "g"
+  !force global-unbind-key "r"
+  !force global-unbind-key "x"
+  !force global-unbind-key "u"
+  !force global-unbind-key "I"
+  !force global-unbind-key "a"
+  !force global-unbind-key "A"
+  !force global-unbind-key "R"
+  !force global-unbind-key "s"
+  !force global-unbind-key "S"
+  !force global-unbind-key "J"
+  !force global-unbind-key "w"
+  !force global-unbind-key "b"
+  !force global-unbind-key "e"
+  !force global-unbind-key "D"
+  !force global-unbind-key "C"
+  !force global-unbind-key "o"
+  !force global-unbind-key "O"
+  !force global-unbind-key "y"
+  !force global-unbind-key "d"
+  !force global-unbind-key "p"
+  !force global-unbind-key "P"
+  !force global-unbind-key "H"
+  !force global-unbind-key "M"
+  !force global-unbind-key "L"
+  !force global-unbind-key "n"
+  !force global-unbind-key "N"
+  !force global-unbind-key "C-r"
+  !force global-unbind-key "C-d"
+  !force global-unbind-key "C-u"
+  !force global-unbind-key "z"
+  !force global-unbind-key "yy"
+  !force global-unbind-key "y"
+  !force global-unbind-key "p"
+  !force global-unbind-key "P"
+!emacro
+
+define-macro vim-enter-navigation
+  global-bind-key backward-char "h"
+  global-bind-key forward-line "j"
+  global-bind-key backward-line "k"
+  global-bind-key forward-char "l"
+  global-bind-key beginning-of-line "^"
+  global-bind-key end-of-line "$"
+  global-bind-key end-of-buffer "G"
+  global-bind-key beginning-of-buffer "g"
+  global-bind-key vim-replace-char "r"
+  global-bind-key forward-delete-char "x"
+  global-bind-key undo "u"
+  global-bind-key vim-enter-edit "i"
+  global-bind-key vim-enter-edit-beginning "I"
+  global-bind-key vim-enter-edit-after "a"
+  global-bind-key vim-enter-edit-end "A"
+  global-bind-key vim-replace-mode "R"
+  global-bind-key vim-subs-char "s"
+  global-bind-key vim-subs-line "S"
+  global-bind-key vim-join-line "J"
+  global-bind-key forward-word "w"
+  global-bind-key backward-word "b"
+  global-bind-key forward-word "e"
+  global-bind-key vim-delete-eol "D"
+  global-bind-key vim-change-eol "C"
+  global-bind-key vim-open-below "o"
+  global-bind-key vim-open-above "O"
+  global-bind-key vim-put-after "p"
+  global-bind-key vim-put-before "P"
+  global-bind-key vim-top-window "H"
+  global-bind-key vim-middle-window "M"
+  global-bind-key vim-bottom-window "L"
+  global-bind-key hunt-forward "n"
+  global-bind-key hunt-backward "N"
+  global-bind-key vim-redo "C-r"
+  10 global-bind-key forward-line "C-d"
+  10 global-bind-key backward-line "C-u"
+  global-bind-key vim-collapse-current "z"
+  global-bind-key vim-copy-line "y"
+  global-bind-key vim-paste-after "p"
+  global-bind-key vim-paste-before "P"
+!emacro
+
+define-macro vim-named-command
+  vim-release-navigation
+  execute-named-command @mna
+  vim-enter-navigation
+!emacro
+
+define-macro vim-enter-normal
+  set-variable :vim-mode "normal"
+  1 buffer-mode "view"
+  -1 buffer-mode "over"
+  set-variable $buffer-input ""
+  !force 0 change-scheme
+  screen-update
+  vim-enter-navigation
+  ml-write "[-- NORMAL --]"
+!emacro
+
+define-macro vim-enter-edit
+  set-variable :vim-mode "edit"
+  -1 buffer-mode "view"
+  -1 buffer-mode "edit"
+  -1 buffer-mode "over"
+  set-variable $buffer-input ""
+  screen-update
+  vim-release-navigation
+  ml-write "[-- EDIT --]"
+!emacro
+
+define-macro vim-enter-edit-after
+  forward-char
+  vim-enter-edit
+!emacro
+
+define-macro vim-enter-edit-beginning
+  beginning-of-line
+  vim-enter-edit
+!emacro
+
+define-macro vim-enter-edit-end
+  end-of-line
+  vim-enter-edit
+!emacro
+
+define-macro vim-replace-char
+  ml-write "Replace with: "
+  set-variable #l0 @cgk
+  !if &equ &len #l0 1
+    vim-enter-edit
+    forward-delete-char
+    insert-string #l0
+    vim-enter-normal
+  !endif
+!emacro
+
+define-macro vim-collapse-current
+  !if &exist collapse-current
+    collapse-current
+  !elif &exist fold-region
+    fold-region
+  !else
+    ml-write "[Fold/collapse not available]"
+  !endif
+!emacro
+
+define-macro vim-copy-line
+  beginning-of-line
+  set-mark
+  forward-line
+  copy-region
+  -1 show-region
+  ml-write "[Yanked line]"
+!emacro
+
+define-macro vim-paste-after
+  yank
+  ml-write "[Pasted]"
+!emacro
+
+define-macro vim-paste-before
+  backward-char
+  yank
+  forward-char
+  ml-write "[Pasted]"
+!emacro
+
+define-macro vim-replace-mode
+  vim-enter-edit
+  1 buffer-mode "over"
+  ml-write "[-- REPLACE --]"
+!emacro
+
+define-macro vim-subs-char
+  forward-delete-char
+  vim-enter-edit
+!emacro
+
+define-macro vim-subs-line
+  beginning-of-line
+  1 kill-line
+  vim-enter-edit
+!emacro
+
+define-macro vim-delete-eol
+  end-of-line
+  backward-char
+  kill-line
+!emacro
+
+define-macro vim-change-eol
+  end-of-line
+  backward-char
+  kill-line
+  vim-enter-edit
+!emacro
+
+define-macro vim-open-below
+  end-of-line
+  newline
+  vim-enter-edit
+!emacro
+
+define-macro vim-open-above
+  beginning-of-line
+  newline
+  backward-line
+  vim-enter-edit
+!emacro
+
+define-macro vim-yank-line
+  beginning-of-line
+  set-mark
+  forward-line
+  copy-region
+  -1 show-region
+!emacro
+
+define-macro vim-delete-line
+  beginning-of-line
+  set-mark
+  forward-line
+  kill-region
+  -1 show-region
+!emacro
+
+define-macro vim-put-after
+  yank
+!emacro
+
+define-macro vim-put-before
+  backward-char
+  yank
+  forward-char
+!emacro
+
+define-macro vim-top-window
+  set-variable $window-line &add $window-y-scroll 1
+!emacro
+
+define-macro vim-middle-window
+  set-variable $window-line &add $window-y-scroll &div $window-depth 2
+!emacro
+
+define-macro vim-bottom-window
+  set-variable $window-line &add $window-y-scroll &sub $window-depth 1
+!emacro
+
+define-macro vim-redo
+  redo
+!emacro
+
+define-macro vim-join-line
+  end-of-line
+  forward-delete-char
+  insert-string " "
+!emacro
+
+define-macro vim-replace-mode
+  vim-enter-edit
+  1 buffer-mode "over"
+  ml-write "[-- REPLACE --]"
+!emacro
+
+define-macro vim-subs-char
+  forward-delete-char
+  vim-enter-edit
+!emacro
+
+define-macro vim-subs-line
+  beginning-of-line
+  1 kill-line
+  vim-enter-edit
+!emacro
+
+define-macro vim-transpose
+  forward-char
+  transpose-chars
+  backward-char
+!emacro
+
+define-macro vim-join-line
+  end-of-line
+  forward-delete-char
+  insert-string " "
+!emacro
+
+define-macro vim-abort
+  vim-enter-normal
+!emacro
+
+define-macro vim-next-buffer
+  set-variable #l0 0
+  !while &less #l0 100
+    next-buffer
+    !if &and &not &seq $buffer-bname "*scratch*" &not &seq $buffer-bname "*session_tmp*"
+      !return
+    !endif
+    set-variable #l0 &add #l0 1
+  !done
+!emacro
+
+define-macro vim-previous-buffer
+  set-variable #l0 0
+  !while &less #l0 100
+    -1 next-buffer
+    !if &and &not &seq $buffer-bname "*scratch*" &not &seq $buffer-bname "*session_tmp*"
+      !return
+    !endif
+    set-variable #l0 &add #l0 1
+  !done
+!emacro
+
+define-macro my-bhook-always
+  vim-enter-normal
+!emacro
+
+global-bind-key vim-enter-edit "i"
+global-bind-key vim-enter-edit-beginning "I"
+global-bind-key vim-enter-edit-after "a"
+global-bind-key vim-enter-edit-end "A"
+global-bind-key vim-enter-edit-beginning "I"
+global-bind-key vim-enter-edit-after "a"
+global-bind-key vim-enter-edit-end "A"
+global-bind-key vim-abort "esc esc"
+global-bind-key vim-execute "esc :"
+global-bind-key vim-execute ":"
+global-bind-key vim-named-command "esc x"
+global-bind-key vim-named-command "A-x"
+ml-bind-key vim-abort "esc esc"
+
+!if &not &exi %vim-last-command
+  set-variable %vim-last-command "w"
+!endif
+vim-enter-normal
+execute-file "mouse"

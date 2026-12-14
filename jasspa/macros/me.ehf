@@ -44420,9 +44420,10 @@ $a
        emulate another editor/program; this is done by executing a macro file
        at start-up. An emulation macro file should contain the macro code
        required to simulate the environment of the other editor. MicroEmacs
-       2009 is released with five emulation modes, GNU Emacs (see macro file
+       2009 is released with six emulation modes, GNU Emacs (see macro file
        cGmeemacs.emfcA), CUA (Windows style key bindings and interface, see
-       cGmecua.emfcA), Nano (cGmenano.emfcA), MicroEmacs v3.8 (cGmeme3_8.emfcA) and
+       cGmecua.emfcA), Nano (cGmenano.emfcA), Vim (cGmevim.emfcA),
+       MicroEmacs v3.8 (cGmeme3_8.emfcA) and
        NEdit v5 which is at best a demonstration of what can be achieved via
        the emulation support (defined in cGmenedit.emfcA). See lsCompatibility(2)lmCompatibilityle for more information on
        emulation.
@@ -44463,6 +44464,7 @@ $a
        window vertically, while cGEsc +cG/cAEsc -cA grow/shrink it horizontally.
        cGEsc (cA starts recording a keyboard macro and cGEsc )cA stops recording.
        cGEsc ncA selects the next buffer and cGEsc pcA selects the previous buffer.
+       cGEsc leftcA and cGEsc rightcA select the previous/next window.
        cGC-gcA and cGEsc hcA open the Nano emulation help page.
        cGC-ccA cancels a command or prompt in Nano emulation; cGEsc EsccA is also
        accepted as an abort sequence.
@@ -68442,3 +68444,97 @@ $a
 
     lsEmulation(3)lmEmulationle, lsCompatibility(2)lmCompatibilityle,
     lsKeyboardMacros(2)lmKeyboard Macrosle, lsWindow(2)lmWindowle.
+! 2 vimEmulation
+cEcEVIM EMULATION cEcA
+
+
+    Vim emulation provides a small, intentional subset of Vim-style normal
+    editing and Ex commands. Select **Vim** in the Emulation setting of
+    cGuser-setupcA and restart MicroEmacs.
+
+
+cEMODES cA
+
+
+    Normal mode uses MicroEmacs read-only view mode and protects the buffer
+    from accidental text insertion.
+
+    cGicA - Enter Edit mode before the cursor.
+    cGIcA - Enter Edit mode at the beginning of the line.
+    cGacA - Enter Edit mode after the cursor.
+    cGAcA - Enter Edit mode at the end of the line.
+
+    cGEsc EsccA - Return from Edit mode to Normal mode.
+
+    In Edit mode, cGh/j/k/lcA and other printable keys are entered normally.
+
+
+cENORMAL NAVIGATION cA
+
+
+    cGhcA - Move left.
+    cGjcA - Move down.
+    cGkcA - Move up.
+    cGlcA - Move right.
+    cG^cA - Move to the beginning of the line.
+    cG$cA - Move to the end of the line.
+    cGgcA - Move to the beginning of the buffer.
+    cGGcA - Move to the end of the buffer.
+    cGrcA - Replace the character under the cursor.
+    cGwcA / cGbcA / cGecA - Move by words.
+    cGHcA / cGMcA / cGLcA - Move to top/middle/bottom of the window.
+    cGDcA / cGCcA - Delete/change to the end of the line.
+    cGocA / cGOcA - Open a line below/above and enter Edit mode.
+    cGncA / cGNcA - Repeat search forward/backward.
+    cGC-dcA / cGC-ucA - Move down/up by ten lines.
+    cGC-rcA - Redo.
+    cGRcA - Enter Replace/overwrite mode.
+    cGscA - Substitute the character under the cursor.
+    cGScA - Substitute the current line.
+    cGJcA - Join the current line with the next line.
+    cGzcA - Toggle the collapse/fold at the cursor.
+    cGycA - Yank/copy the current line.
+    cGpcA / cGPcA - Paste after/before the cursor.
+    cGC-rcA - Redo.
+    cGRcA - Enter overwrite/Replace mode.
+    cGscA - Substitute the character under the cursor.
+    cGScA - Substitute the current line.
+    cGJcA - Join the current line with the next line.
+    cGxcA - Delete the character under the cursor.
+    cGucA - Undo the last change.
+
+
+cEEX COMMANDS cA
+
+
+    cGEsc :cA or cG:cA - Open the Vim command prompt.
+    cGEsc xcA or cGA-xcA - Open the MicroEmacs named-command prompt.
+    Printable characters can be typed in the Ex prompt and cGEsc xcA command
+    prompt. Tab provides completion; cGEsc EsccA or cGC-gcA cancels input.
+
+    cGwcA - Save the current buffer.
+    cGqcA - Quit if the buffer has no unsaved changes.
+    cGq!cA - Quit without saving.
+    cGwqcA - Save and quit.
+    cGecA - Open a file.
+    cGhelpcA - Open this help page.
+    cGbdelcA / cGbdeletecA / cGbdcA - Delete the current buffer.
+    cGbnextcA / cGbncA - Switch to the next file buffer.
+    cGbpreviouscA / cGbpcA - Switch to the previous file buffer.
+    cGlscA - List buffers.
+    cGsplitcA / cGspcA - Split vertically.
+    cGvsplitcA / cGvspcA - Split horizontally.
+    cGqacA - Quit all.
+    cGxacA - Save all and quit.
+    cGxcA - Save and quit, alias for cGwqcA.
+    cGonlycA - Keep only the current window.
+    Pressing Enter without a command repeats the last Ex command.
+
+    Temporary buffers named cG*scratch*cA and cG*session_tmp*cA are skipped by
+    cGbnextcA and cGbpreviouscA.
+
+
+cESEE ALSO cA
+
+    lsEmulation(3)lmEmulationle, lsCompatibility(2)lmCompatibilityle,
+    lsWindow(2)lmWindowle, lsBuffers(2)lmBuffersle.
