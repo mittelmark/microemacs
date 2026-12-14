@@ -1,0 +1,368 @@
+; -!- emf -!-
+;
+; Copyright (C) 2026 JASSPA (www.jasspa.com)
+;
+; This is part of JASSPA's MicroEmacs, see the LICENSE file for licensing and
+; copying information.
+;
+; Synopsis:    GNU nano emulation
+; Authors:     Steven Phillips
+;
+; Notes:
+;     nano's default (classic) key bindings, taken from nano's src/global.c and
+;     its cheatsheet. Alt keys are bound as both "esc x" (terminals) and "A-x"
+;     (GUI). esc is prefix 2 rather than 1 so that M-3, M-6 etc. are not taken
+;     as a numeric argument. Not supported: the shortcut lines at the bottom,
+;     soft wrapping, line numbers, anchors and shift selection.
+;
+;     See osdnano.emf for OSD main menu changes for this emulation.
+;
+define-macro-file osd osd-undo osd-redo
+
+; the mark is a buffer variable so each buffer has its own
+0 define-macro nano-mark-off
+  set-variable :nano-mark 0
+  -1 show-region
+!emacro
+define-macro nano-mark
+  !if &equ :nano-mark 1
+    nano-mark-off
+    ml-write "[Mark Unset]"
+  !else
+    set-mark
+    set-variable :nano-mark 1
+    ml-write "[Mark Set]"
+  !endif
+!emacro
+
+define-macro nano-cut
+  !if &equ :nano-mark 1
+    kill-region
+    nano-mark-off
+    !return
+  !endif
+  set-variable #l2 &seq @cl "nano-cut"
+  !iif #l2  set-variable #l0 @y
+  !if .cut-from-cursor
+    !if &seq @wc "\n"
+      set-mark
+      forward-char
+      kill-region
+      -1 show-region
+    !else
+      kill-line
+    !endif
+  !else
+    beginning-of-line
+    !force 1 kill-line
+  !endif
+  ; consecutive cuts collect in the cutbuffer, as in nano
+  !if #l2
+    set-variable #l1 @y
+    -2 yank
+    set-variable @y &cat #l0 #l1
+  !endif
+!emacro
+define-macro nano-toggle-cut-from-cursor
+  set-variable .nano-cut.cut-from-cursor &not .nano-cut.cut-from-cursor
+  ml-write &cat "[Cut to end " &cond .nano-cut.cut-from-cursor "enabled]" "disabled]"
+!emacro
+set-variable .nano-cut.cut-from-cursor 0
+
+define-macro nano-copy
+  !if &equ :nano-mark 1
+    copy-region
+    nano-mark-off
+    !return
+  !endif
+  set-variable #l2 &seq @cl "nano-copy"
+  !iif #l2  set-variable #l0 @y
+  beginning-of-line
+  set-mark
+  !force forward-line
+  !iif &not $status  end-of-line
+  copy-region
+  -1 show-region
+  !if #l2
+    set-variable #l1 @y
+    -2 yank
+    set-variable @y &cat #l0 #l1
+  !endif
+!emacro
+
+; delete the line or marked region without using the cutbuffer
+define-macro nano-zap
+  !if &equ :nano-mark 1
+    -1 kill-region
+    nano-mark-off
+    !return
+  !endif
+  beginning-of-line
+  set-mark
+  !force forward-line
+  !iif &not $status  end-of-line
+  -1 kill-region
+  -1 show-region
+!emacro
+
+define-macro nano-cut-till-eof
+  set-mark
+  end-of-buffer
+  kill-region
+  -1 show-region
+!emacro
+
+define-macro nano-tab
+  !if &equ :nano-mark 1
+    indent-increase
+  !else
+    tab
+  !endif
+!emacro
+
+; uncomment the line (or marked lines) if it starts with the buffer's comment
+; start, otherwise comment it, the cursor stays put as in nano
+define-macro nano-comment
+  set-variable #l0 &lget &ind &spr ".%s.comment" $buffer-fhook 1
+  !iif &or &seq #l0 "" &seq #l0 "ERROR"  -8 ml-write "[Commenting is not supported for this file type]"
+  set-position "\x85"
+  !if &seq &lef &trl @wl &len #l0 #l0
+    uncomment-line
+  !else
+    comment-line
+  !endif
+  goto-position "\x85"
+!emacro
+
+define-macro nano-record-macro
+  !force end-kbd-macro
+  !iif &not $status  start-kbd-macro
+!emacro
+
+; writing to the buffer's own file does not ask to overwrite it
+define-macro nano-write-out
+  set-variable #l0 @ml21 "File Name to Write" $buffer-fname
+  !if &seq #l0 $buffer-fname
+    0 write-buffer #l0
+  !else
+    write-buffer #l0
+  !endif
+!emacro
+
+; ^T: ^S spell checks, ^J justifies the buffer, otherwise the output of the
+; command typed is inserted at the cursor
+define-macro nano-execute
+  ml-write "Command to execute (^S spell, ^J justify buffer): "
+  set-variable #l0 @cgk
+  !if &seq #l0 "C-s"
+    spell-buffer
+    !return
+  !elif &seq #l0 "C-j"
+    65536 fill-paragraph
+    !return
+  !elif &not &equ &len #l0 1
+    !abort
+  !endif
+  set-variable #l0 @ml20 "Command to execute" #l0
+  set-variable #l1 $buffer-bname
+  0x43 pipe-shell-command #l0
+  find-buffer "*command*"
+  beginning-of-buffer
+  set-mark
+  end-of-buffer
+  copy-region
+  find-buffer #l1
+  !force 0 delete-buffer "*command*"
+  yank
+  -1 yank
+  -1 show-region
+!emacro
+
+define-macro nano-help
+  help-item "nanoEmulation"
+!emacro
+
+define-macro previous-buffer
+  &neg @# next-buffer
+!emacro
+
+; nano has one view, ^X closes other windows (e.g. help or a buffer list) or a
+; special buffer before it exits, *scratch* is not closed as it would be recreated
+define-macro nano-exit
+  set-variable #l1 &and &seq &lef $buffer-bname 1 "*" &not &seq $buffer-bname "*scratch*"
+  set-variable #l0 $window-id
+  !force next-window
+  !if &not &equ $window-id #l0
+    !force previous-window
+    !if #l1
+      delete-window
+    !else
+      delete-other-windows
+    !endif
+    !return
+  !elif #l1
+    delete-buffer $buffer-bname
+    !return
+  !endif
+  !if &bmod "edit"
+    !if &iseq @mc1 "Save modified buffer? (y/n) " "yYnN" "y"
+      !if &seq $buffer-fname ""
+        nano-write-out
+      !else
+        save-buffer
+      !endif
+    !else
+      -1 buffer-mode "edit"
+    !endif
+  !endif
+  save-buffers-exit-emacs
+!emacro
+
+define-macro nano-top-row
+  !force set-variable $window-line &add $window-y-scroll 1
+!emacro
+define-macro nano-bottom-row
+  !force set-variable $window-line &add $window-y-scroll &sub $window-depth 1
+!emacro
+
+define-macro forward-word-start
+  !if &inw @wc
+    !force forward-word
+  !endif
+  !force forward-word
+  !if $status
+    backward-word
+  !endif
+!emacro
+
+; get rid of all default ME bindings
+-1 global-unbind-key "y"
+2 global-bind-key prefix "esc"
+; C-c cancels as in nano's prompts, so its position report is only on F11
+global-bind-key abort-command "C-c"
+; Esc Esc is a convenient second quit/cancel binding for terminals and GUIs.
+define-macro nano-abort
+  abort-command
+!emacro
+global-bind-key nano-abort "esc esc"
+ml-bind-key nano-abort "esc esc"
+
+global-bind-key backward-char "left"
+global-bind-key forward-char "right"
+global-bind-key backward-line "up"
+global-bind-key forward-line "down"
+global-bind-key backward-word "C-left"
+global-bind-key forward-word-start "C-right"
+global-bind-key backward-paragraph "C-up"
+global-bind-key forward-paragraph "C-down"
+global-bind-key beginning-of-line "home"
+global-bind-key end-of-line "end"
+global-bind-key beginning-of-buffer "C-home"
+global-bind-key end-of-buffer "C-end"
+global-bind-key scroll-up "page-up"
+global-bind-key scroll-down "page-down"
+global-bind-key newline "return"
+global-bind-key nano-tab "tab"
+global-bind-key indent-decrease "S-tab"
+global-bind-key backward-delete-char "backspace"
+global-bind-key forward-delete-char "delete"
+global-bind-key backward-delete-char "S-delete"
+global-bind-key forward-kill-word "C-delete"
+global-bind-key insert-file "insert"
+; prompts only know the built-in commands, tab completes and ^K cuts the
+; answer (the prompt's mark is at its start)
+ml-bind-key tab "tab"
+ml-bind-key kill-region "C-k"
+
+; Ctrl keys
+set-variable #l2 "|a|beginning-of-line|b|search-backward|d|forward-delete-char|e|end-of-line|f|search-forward|g|nano-help|h|backward-delete-char|j|fill-paragraph|k|nano-cut|l|recenter|n|forward-line|o|nano-write-out|p|backward-line|q|search-backward|r|find-file|s|save-buffer|t|nano-execute|u|yank|v|scroll-down|w|search-forward|x|nano-exit|y|scroll-up|^|nano-mark|_|goto-line|]|expand-look-back|\\|query-replace-string|/|universal-argument|space|forward-word-start|"
+set-variable #l0 0
+!while &not &seq "" &set #l1 &lget #l2 &inc #l0 1
+  global-bind-key &lget #l2 &inc #l0 1 &cat "C-" #l1
+!done
+
+global-bind-key nano-help "C-g"
+global-bind-key nano-help "esc h"
+
+; Alt keys, a terminal sends esc then the key
+set-variable #l2 "|\\|beginning-of-buffer|/|end-of-buffer|]|goto-matching-fence|<|scroll-left|>|scroll-right|(|backward-paragraph|)|forward-paragraph|9|backward-paragraph|0|forward-paragraph|7|backward-paragraph|8|forward-paragraph|{|indent-decrease|}|indent-increase|:|nano-record-macro|;|execute-kbd-macro|.|next-buffer|3|nano-comment|6|nano-copy|^|nano-copy|a|nano-mark|b|hunt-backward|d|count-words|e|osd-redo|f|hunt-forward|g|goto-line|k|nano-toggle-cut-from-cursor|p|display-whitespaces|q|hunt-backward|r|query-replace-string|t|nano-cut-till-eof|u|osd-undo|v|quote-char|w|hunt-forward|x|execute-named-command|space|backward-word|backspace|backward-kill-word|delete|nano-zap|"
+set-variable #l0 0
+!while &not &seq "" &set #l1 &lget #l2 &inc #l0 1
+  set-variable #l3 &lget #l2 &inc #l0 1
+  global-bind-key #l3 &cat "esc " #l1
+  global-bind-key #l3 &cat "A-" #l1
+!done
+; Buffer switching - these must override the same Esc chords in the Alt table.
+global-bind-key next-buffer "esc n"
+global-bind-key previous-buffer "esc p"
+; Alt keys with an argument
+-1 global-bind-key next-buffer "esc ,"
+-1 global-bind-key next-buffer "A-,"
+global-bind-key next-buffer "A-right"
+-1 global-bind-key next-buffer "A-left"
+1 global-bind-key scroll-up "A-up"
+1 global-bind-key scroll-down "A-down"
+1 global-bind-key scroll-up "esc -"
+1 global-bind-key scroll-up "A--"
+1 global-bind-key scroll-up "esc _"
+1 global-bind-key scroll-up "A-_"
+1 global-bind-key scroll-down "esc +"
+1 global-bind-key scroll-down "A-+"
+1 global-bind-key scroll-down "esc ="
+1 global-bind-key scroll-down "A-="
+; Numeric argument
+global-bind-key universal-argument "C-/"
+
+; Window management
+global-bind-key delete-window "esc 0"
+global-bind-key delete-other-windows "esc 1"
+global-bind-key split-window-vertically "esc 2"
+global-bind-key split-window-horizontally "esc 4"
+global-bind-key delete-window "A-0"
+global-bind-key delete-other-windows "A-1"
+global-bind-key split-window-vertically "A-2"
+global-bind-key split-window-horizontally "A-4"
+global-bind-key previous-window "esc left"
+global-bind-key next-window "esc right"
+1 global-bind-key change-window-depth "esc up"
+-1 global-bind-key change-window-depth "esc down"
+1 global-bind-key change-window-width "esc +"
+-1 global-bind-key change-window-width "esc -"
+global-bind-key start-kbd-macro "esc ("
+global-bind-key end-kbd-macro "esc )"
+global-bind-key nano-top-row "A-home"
+global-bind-key nano-bottom-row "A-end"
+; Terminal Emulators
+; Esc followed by a digit is the same as Alt+digit on terminals.
+!if &band $system 0x01
+  translate-key "C-[ 1" "A-1"
+  translate-key "C-[ 2" "A-2"
+  translate-key "C-[ 4" "A-4"
+!endif
+65536 global-bind-key fill-paragraph "esc j"
+65536 global-bind-key fill-paragraph "A-j"
+155 global-bind-key buffer-mode "esc l"
+155 global-bind-key buffer-mode "A-l"
+141 global-bind-key buffer-mode "esc i"
+141 global-bind-key buffer-mode "A-i"
+151 global-bind-key buffer-mode "esc o"
+151 global-bind-key buffer-mode "A-o"
+0xa0000 global-bind-key osd "esc `"
+0xa0000 global-bind-key osd "A-`"
+
+; function keys
+global-bind-key nano-help "f1"
+global-bind-key nano-exit "f2"
+global-bind-key nano-write-out "f3"
+global-bind-key fill-paragraph "f4"
+global-bind-key insert-file "f5"
+global-bind-key search-forward "f6"
+global-bind-key scroll-up "f7"
+global-bind-key scroll-down "f8"
+global-bind-key nano-cut "f9"
+global-bind-key yank "f10"
+global-bind-key buffer-info "f11"
+global-bind-key spell-buffer "f12"
+
+; redo the mouse
+execute-file "mouse"

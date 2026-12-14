@@ -44420,11 +44420,11 @@ $a
        emulate another editor/program; this is done by executing a macro file
        at start-up. An emulation macro file should contain the macro code
        required to simulate the environment of the other editor. MicroEmacs
-       2009 is released with four emulation modes, GNU Emacs (see macro file
+       2009 is released with five emulation modes, GNU Emacs (see macro file
        cGmeemacs.emfcA), CUA (Windows style key bindings and interface, see
-       cGmecua.emfcA), MicroEmacs v3.8 (cGmeme3_8.emfcA) and NEdit v5 which is at
-       best a demonstration of what can be achieved via the emulation support
-       (defined in cGmenedit.emfcA). See lsCompatibility(2)lmCompatibilityle for more information on
+       cGmecua.emfcA), Nano (cGmenano.emfcA), MicroEmacs v3.8 (cGmeme3_8.emfcA) and
+       NEdit v5 which is at best a demonstration of what can be achieved via
+       the emulation support (defined in cGmenedit.emfcA). See lsCompatibility(2)lmCompatibilityle for more information on
        emulation.
 
        Restart the editor after changing the emulation to activate its key
@@ -44437,9 +44437,35 @@ $a
        buffer navigation use cGC-kcA followed by cG0cA through cG3cA in both
        terminal and window versions: cG0cA deletes a window, cG1cA keeps one
        window, cG2cA/cG3cA split vertically/horizontally, cGpcA/cGncA select the
-       previous/next window, and cGC-pcA/`C-n select the previous/next buffer.
+       previous/next window, and cGC-pcA/cGC-ncA select the previous/next buffer.
        Keyboard macros use cGC-k (cA to start recording, cGC-k )cA to stop, and
        cGC-k ecA to replay.
+
+       The main CUA editing commands are cGC-acA select all, cGC-bcA expand
+       abbreviation, cGC-ccA copy, cGC-fcA incremental search, cGC-gcA goto line,
+       cGC-hcA query replace, cGC-ncA new buffer, cGC-ocA open file, cGC-rcA reverse
+       incremental search, cGC-scA save, cGC-vcA paste, cGC-xcA cut, cGC-ycA redo,
+       cGC-zcA undo, and cGC-qcA quit. cGA-xcA executes a named command; cGC-dcA is
+       an additional execute-command binding. cGC-k fcA inserts a file,
+       cGC-k icA fills a paragraph, cGC-k tcA toggles the toolbar,
+       cGC-k scA toggles whitespace display, and cGA-mcA/cGA-gcA set/goto a
+       bookmark.
+
+       In Nano emulation, cGC-ocA writes the current file, cGC-rcA reads/open
+       a file, cGC-xcA exits, cGC-wcA searches, cGC-kcA cuts to end of line,
+       cGC-ucA uncuts/pastes, cGC-acA/cGC-ecA go to the start/end of line,
+       cGC-pcA/cGC-ncA move up/down, cGC-bcA/cGC-fcA move left/right,
+       cGC-ycA/cGC-vcA page up/down, cGC-_cA goes to a line, cGC-gcA displays help,
+       cGC-tcA checks the current word, and cGC-ccA displays buffer position.
+       cGA-ucA/cGA-ecA undo/redo and cGA-rcA starts query replace.
+       cGC-/cA supplies a numeric argument. cGEsc 0cA closes the current window,
+       cGEsc 1cA keeps only the current window. cGEsc upcG/cAEsc downcA grow/shrink the
+       window vertically, while cGEsc +cG/cAEsc -cA grow/shrink it horizontally.
+       cGEsc (cA starts recording a keyboard macro and cGEsc )cA stops recording.
+       cGEsc ncA selects the next buffer and cGEsc pcA selects the previous buffer.
+       cGC-gcA and cGEsc hcA open the Nano emulation help page.
+       cGC-ccA cancels a command or prompt in Nano emulation; cGEsc EsccA is also
+       accepted as an abort sequence.
 
     `Rebind Home Keys`
     
@@ -68346,3 +68372,73 @@ $a
     lsexpand-abbrev-handle(3)lmexpand-abbrev-handle(3)le, lsabbrev-list(3)lmabbrev-list(3)le, lscollapse-all(3)lmcollapse-all(3)le, 
     lscollapse-current(3)lmcollapse-current(3)le, lscompile(3)lmcompile(3)le, lsfind-tag(2)lmfind-tag(2)le, lsfile-exec(3)lmfile-exec(3)le, 
     lsfile-format(3)lmfile-format(3)le, lsfile-lint(3)lmfile-lint(3)le, lstime(2m)lmtime(2m)le.
+! 2 nanoEmulation
+cEcENANO EMULATION cEcA
+
+
+    GNU nano emulation provides a Nano-style subset of key bindings in
+    MicroEmacs. Select **Nano** in the Emulation setting of cGuser-setupcA and
+    restart MicroEmacs.
+
+
+cEFILE AND SEARCH cA
+
+
+    cGC-ocA - Write the current buffer to its file.
+    cGC-rcA - Open and switch to another file.
+    cGC-xcA - Exit the current special/window context or quit MicroEmacs.
+    cGC-wcA - Search forward.
+    cGC-\cA - Query replace.
+    cGC-_cA - Go to a line.
+
+
+cECURSOR MOVEMENT cA
+
+
+    cGC-bcA / cGC-fcA - Move left/right.
+    cGC-pcA / cGC-ncA - Move up/down.
+    cGC-acA / cGC-ecA - Move to start/end of the current line.
+    cGC-ycA / cGC-vcA - Scroll up/down.
+    cGC-leftcA / cGC-rightcA - Move by word.
+    cGC-upcA / cGC-downcA - Move by paragraph.
+
+
+cEEDITING cA
+
+
+    cGC-kcA - Cut the current line or selected region.
+    cGC-ucA - Uncut (yank) text.
+    cGA-ucA / cGA-ecA - Undo/redo.
+    cGC-spacecA - Set the mark.
+    cGC-/cA - Enter a numeric argument.
+    cGC-tcA - Execute the Nano command prompt.
+    cGC-ccA - Cancel a command or prompt.
+    cGEsc EsccA - Alternate abort sequence.
+
+
+cEWINDOWS AND BUFFERS cA
+
+
+    cGEsc 0cA - Close the current window.
+    cGEsc 1cA - Keep only the current window.
+    cGEsc 2cA - Split vertically.
+    cGEsc 4cA - Split horizontally.
+    cGEsc upcA / cGEsc downcA - Grow/shrink the current window vertically.
+    cGEsc +cA / cGEsc -cA - Grow/shrink the current window horizontally.
+    cGEsc ncA / cGEsc pcA - Select the next/previous buffer.
+
+
+cEMACROS AND HELP cA
+
+
+    cGEsc (cA - Start recording a keyboard macro.
+    cGEsc )cA - End keyboard macro recording.
+    cGEsc ;cA - Execute the recorded keyboard macro.
+    cGC-gcA / cGEsc hcA - Display this Nano emulation help page.
+    cGEsc \`cA - Open the Nano OSD menu.
+
+
+cESEE ALSO cA
+
+    lsEmulation(3)lmEmulationle, lsCompatibility(2)lmCompatibilityle,
+    lsKeyboardMacros(2)lmKeyboard Macrosle, lsWindow(2)lmWindowle.
