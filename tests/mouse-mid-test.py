@@ -13,8 +13,9 @@ pasted the same CLIPBOARD content as C-y.
 
 To stay hermetic the test installs a fake `xclip` on PATH that logs its
 arguments and prints different content for the primary and clipboard
-selections. It then presses C-y (an ordinary paste) and a middle click and
-asserts:
+selections. The clipboard response is interrupted before and during delivery
+to exercise signal-interrupted pipe reads. The test presses C-y (an ordinary
+paste) and a middle click and asserts:
 
   1. the middle click was invoked as `-selection primary -o`,
   2. C-y was still invoked as `-selection clipboard -o`, and
@@ -50,7 +51,14 @@ if [ "$out" = 1 ]; then
     if [ "$primary" = 1 ]; then
         printf 'PRIMARY-CONTENT'
     else
-        printf 'CLIPBOARD-CONTENT'
+        sleep 0.1
+        kill -ALRM "$PPID"
+        sleep 0.1
+        printf 'CLIPBOARD-'
+        sleep 0.1
+        kill -ALRM "$PPID"
+        sleep 0.1
+        printf 'CONTENT'
     fi
 else
     cat > /dev/null
