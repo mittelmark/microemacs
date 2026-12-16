@@ -356,6 +356,17 @@ define-macro vim-abort
   vim-enter-normal
 !emacro
 
+define-macro vim-font-dialog-enter
+  set-variable .vim-font-dialog 1
+  vim-release-navigation
+!emacro
+
+define-macro vim-font-dialog-leave
+  set-variable .vim-font-dialog 0
+  set-variable :vim-mode "normal"
+  vim-enter-navigation
+!emacro
+
 define-macro vim-next-buffer
   set-variable #l0 0
   !while &less #l0 100
@@ -379,6 +390,10 @@ define-macro vim-previous-buffer
 !emacro
 
 define-macro my-bhook-always
+  !iif &exi .vim-font-dialog  !iif .vim-font-dialog  !return
+  !if &and &seq &lef $buffer-bname 1 "*" &not &seq $buffer-bname "*scratch*"
+    !return
+  !endif
   vim-enter-normal
 !emacro
 
