@@ -413,6 +413,7 @@ set-variable .user-set-mouse.A ""
 ; The platform menu ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 !if &and &seq $platform "win32" &not &band $system 0x01
     0 define-macro user-set-winfont
+        !iif &seq %emulate "vim" vim-font-dialog-enter
         !force -1 change-font
         !if $status
             set-registry &spr "/history/%s/font" %platform &rig $result 13
@@ -426,6 +427,7 @@ set-variable .user-set-mouse.A ""
             set-registry &spr "/history/%s/ext-char-set" %platform &not &equ #l0 255
             set-registry &spr "/history/%s/char-set" %platform &lget %charset-value #l0
         !endif
+        !iif &seq %emulate "vim" vim-font-dialog-leave
     !emacro
 !endif
 
@@ -640,6 +642,7 @@ set-variable .user-set-mouse.A ""
 !endif
 
 0 define-macro user-set-font
+    !iif &seq %emulate "vim" vim-font-dialog-enter
     ; Choose Font ... button - dispatch at click time to the best available
     ; selector, report on the message line when no tool is installed
     !if &opt "xft"
@@ -655,6 +658,7 @@ set-variable .user-set-mouse.A ""
     !else
         4000 ml-write "No fonts selection available, please install fontconfig and xfontsel!"
     !endif
+    !iif &seq %emulate "vim" vim-font-dialog-leave
 !emacro
 
 0 define-macro user-setup-charset-set
