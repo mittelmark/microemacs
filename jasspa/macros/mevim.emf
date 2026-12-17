@@ -59,6 +59,8 @@ define-macro vim-execute
 !emacro
 
 define-macro vim-release-navigation
+  !force global-unbind-key ":"
+  !force global-unbind-key "esc :"
   !force global-unbind-key "h"
   !force global-unbind-key "j"
   !force global-unbind-key "k"
@@ -105,6 +107,8 @@ define-macro vim-release-navigation
 !emacro
 
 define-macro vim-enter-navigation
+  global-bind-key vim-execute "esc :"
+  global-bind-key vim-execute ":"
   global-bind-key backward-char "h"
   global-bind-key forward-line "j"
   global-bind-key backward-line "k"
@@ -158,6 +162,7 @@ define-macro vim-enter-normal
   1 buffer-mode "view"
   -1 buffer-mode "over"
   set-variable $buffer-input ""
+  !force global-unbind-key "C-b"
   !force 0 change-scheme
   screen-update
   vim-enter-navigation
@@ -170,6 +175,7 @@ define-macro vim-enter-edit
   -1 buffer-mode "edit"
   -1 buffer-mode "over"
   set-variable $buffer-input ""
+  global-bind-key expand-abbrev-handle "C-b"
   screen-update
   vim-release-navigation
   ml-write "[-- EDIT --]"
@@ -356,6 +362,10 @@ define-macro vim-abort
   vim-enter-normal
 !emacro
 
+define-macro vim-prompt-cancel
+  abort-command
+!emacro
+
 define-macro vim-font-dialog-enter
   set-variable .vim-font-dialog 1
   vim-release-navigation
@@ -405,11 +415,10 @@ global-bind-key vim-enter-edit-beginning "I"
 global-bind-key vim-enter-edit-after "a"
 global-bind-key vim-enter-edit-end "A"
 global-bind-key vim-abort "esc esc"
-global-bind-key vim-execute "esc :"
-global-bind-key vim-execute ":"
 global-bind-key vim-named-command "esc x"
 global-bind-key vim-named-command "A-x"
 ml-bind-key vim-abort "esc esc"
+ml-bind-key vim-prompt-cancel "C-g"
 
 !if &not &exi %vim-last-command
   set-variable %vim-last-command "w"

@@ -99,6 +99,11 @@ try_again:
         }
 
 #endif
+    /* Message-line input owns printable characters.  Do not fall through
+     * from an ml binding miss into global or buffer Vim bindings. */
+    if(useMlBinds && (code >= 32) &&
+       !(code & (ME_SHIFT|ME_CONTROL|ME_ALT|ME_SPECIAL|ME_PREFIX_MASK)))
+        return -1;
     /* binary chop through the key table looking for the character code.  
     ** If found then return the index into the names table.
     */
