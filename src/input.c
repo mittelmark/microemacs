@@ -987,6 +987,11 @@ meGetStringFromUser(meUByte *prompt, int option, int defnum, meUByte *buf, int n
         mlInputFlags >>= 4 ;
 
         cc = meGetKeyFromUser(meFALSE,0,meGETKEY_SILENT) ;
+        if(cc == breakc)
+        {
+            cont_flag = 5 ;
+            break ;
+        }
         idx = decode_key((meUShort) cc,&arg) ;
         if(arg)
         {
