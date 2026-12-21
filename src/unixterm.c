@@ -7536,8 +7536,13 @@ TTgetClipboard(void)
         close(fd[1]);
         total = 0;
         tmpbuf = NULL;
-        while((n = read(fd[0], buf, sizeof(buf))) > 0)
+        for(;;)
         {
+            n = read(fd[0], buf, sizeof(buf));
+            if(n < 0 && errno == EINTR)
+                continue;
+            if(n <= 0)
+                break;
             dd = meRealloc(tmpbuf, total + n + 1);
             if(dd == NULL)
             {
