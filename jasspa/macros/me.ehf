@@ -68463,6 +68463,7 @@ $a
     cGIcA - Enter Edit mode at the beginning of the line.
     cGacA - Enter Edit mode after the cursor.
     cGAcA - Enter Edit mode at the end of the line.
+    cGC-bcA - Expand the abbreviation before the cursor with cGexpand-abbrev-handlecA.
 
     cGEsc EsccA - Return from Edit mode to Normal mode.
 
@@ -68510,7 +68511,7 @@ $a
     cGEsc :cA or cG:cA - Open the Vim command prompt.
     cGEsc xcA or cGA-xcA - Open the MicroEmacs named-command prompt.
     Printable characters can be typed in the Ex prompt and cGEsc xcA command
-    prompt. Tab provides completion; cGEsc EsccA or cGC-gcA cancels input.
+    prompt. Tab provides completion; cGC-gcA or cGEsc EsccA cancels input.
 
     cGwcA - Save the current buffer.
     cGqcA - Quit if the buffer has no unsaved changes.
