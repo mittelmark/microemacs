@@ -19,7 +19,8 @@ Current version: **v09.12.27b1** (defined in `src/evers.h`).
 - BFS compression/decompression is implemented with bundled miniz 3.1.2
   (`bfs/miniz.h`, `bfs/miniz.c`, and `src/miniz.h`) rather than external zlib
 - 45+ color themes (Dracula, Solarized, Ayu, etc.)
-- 80+ file hooks for syntax highlighting
+- 110+ file hooks for syntax highlighting (including Blood, D, Zig,
+  Rust, Typst, PlantUML, and many more in `jasspa/macros/hk*.emf`)
 - Built-in spell checking, code folding, git integration
 - Native UTF-8 / multi-encoding editing (per-buffer `bp->encoding`,
   auto-detection, `-E` override; see `doc/utf8-encoding.md`)
@@ -604,10 +605,11 @@ These are included by headers to generate lookup tables:
   bundled `miniz.h`/`miniz.c`, with no external zlib dependency
 - `bin/` - Helper scripts (install, fonts, themes, `ehf2md.tcl`)
 - `makefiles/` - Top-level build makefiles (dispatcher, `unixgcc.gmk`, …)
-- `doc/` - Documentation (`me.smd` + `history.smd` → `me-full.smd` → `me.ehf`)
+- `doc/` - Documentation (`front.smd` + `history.smd` + `faq.smd` + `reference.smd` → `me-full.smd` → `me.ehf`)
 - `docs/` - EMF tutorial (emf-tutorial.md)
-- `tests/` - Sample source files in 42+ programming languages, plus
-  `tests/test-basics.emf` (CI regression suite), `tests/encodings/`
+- `tests/` - Sample source files in 45+ programming languages
+  (e.g. `tests/blood/` for the Blood language, `tests/d/`, `tests/zig/`),
+  plus `tests/test-basics.emf` (CI regression suite), `tests/encodings/`
   (UTF-8/single-byte fixtures), `tests/loops/`
 - `user/` - Example/test user macro files
 - `~/.jasspa/` - User-specific configuration directory
@@ -1418,7 +1420,7 @@ Hand CLIPBOARD ownership to xclip after explicit copy, so ME doesn't own it for 
 
 ## Tests Directory
 
-The `tests/` directory contains sample source files in 42+ programming languages for testing syntax highlighting and file hooks. These are useful for verifying that `hk*.emf` file hooks work correctly.
+The `tests/` directory contains sample source files in 45+ programming languages for testing syntax highlighting and file hooks. These are useful for verifying that `hk*.emf` file hooks work correctly. For example, `tests/blood/hello.blood` and `tests/blood/syntax.blood` exercise the Blood language hook (`jasspa/macros/hkblood.emf`) and can be validated with the Blood compiler via `blood run <file>`.
 
 ## User Configuration
 

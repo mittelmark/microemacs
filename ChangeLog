@@ -24,6 +24,20 @@
 
 ## 2026
 
+  [261230] - Blood language support. New fhook-blood file hook for the
+               Blood programming language (blood-lang.org) with hilighting
+               (line comments, six string flavours, attributes, pin
+               constants, numeric literals, capitalized types, keywords),
+               auto-indent, folding, item list and abbreviations;
+               %fhook-blood-lint / %fhook-blood-exec wired to
+               "blood check" / "blood run", preferring $PATH and falling
+               back to the installer default ~/.blood/bin/blood. New
+               m9typ078 doc page with tooling notes. Files:
+               jasspa/macros/hkblood.emf, jasspa/macros/blood.etf,
+               jasspa/macros/blood.eaf, jasspa/macros/me.emf,
+               doc/reference.smd, doc/Makefile, doc/files.txt,
+               doc/front.smd, jasspa/macros/me.ehf, tests/blood/
+
   [261118] - UTF-8 spelling replacement fix. The spell dialog now replaces
                umlaut and other multibyte words using character count rather
                than a byte/column offset. This preserves the trailing space
