@@ -1,0 +1,8 @@
+// A tiny Blood program used to exercise the MicroEmacs blood file hook.
+// Run it from this directory with:  blood run hello.blood
+
+/// Greets the user.
+fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    let name: str = "MicroEmacs"
+    std.sys.Stdio.write_out("Hello from ${name}!\n")?
+}

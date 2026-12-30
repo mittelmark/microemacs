@@ -1,0 +1,38 @@
+// Exercises the constructs hilited by the MicroEmacs blood file hook.
+// Validate with:  blood run syntax.blood
+
+@derive(Copy, Eq, Show)
+pub enum Status { Open, Paid { at: u64 }, Cancelled }
+
+@repr(C) @derive(Copy)
+struct Point {
+    x: f64,
+    y: f64,
+}
+
+/// Turns a status into words.
+fn describe(s: Status) -> str {
+    match s {
+        .Open => "open",
+        .Paid { at } => "paid",
+        .Cancelled => "cancelled",
+    }
+}
+
+fn sum(xs: [f64]) -> f64 {
+    let acc: f64 = 0.0
+    for x in xs {
+        acc = acc + x
+    }
+    acc
+}
+
+fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    let raw: str = r"C:\path\to"
+    let block: str = """
+    no escapes here
+    """
+    let radix: u32 = 0xff + 0o17 + 0b1010 + 1_000
+    let p = Point { x: 1.5, y: -2.5 }
+    std.sys.Stdio.write_out("${describe(Status.Open)} ${radix} ${sum([1.0, 2.5])} ${p.x} ${raw} ${block}\n")?
+}
