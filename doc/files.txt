@@ -1168,5 +1168,6 @@ m9typ076.html	tk(9)
 m9typ076.html	wish(9)
 m9typ077.html	d(9)
 m9typ077.html	dlang(9)
+m9typ078.html	blood(9)
 home.html	home
 home.html	MicroEmacs

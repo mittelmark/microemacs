@@ -58601,6 +58601,134 @@ $a
   [expand-abbrev-handle(3)](expand-abbrev-handle(3)), [abbrev-list(3)](abbrev-list(3)), [collapse-all(3)](collapse-all(3)), 
   [collapse-current(3)](collapse-current(3)), [compile(3)](compile(3)), [find-tag(2)](find-tag(2)), [file-exec(3)](file-exec(3)), 
   [file-format(3)](file-format(3)), [file-lint(3)](file-lint(3)), [time(2m)](time(2m)).
+!! me-id: m9typ078
+! 9 blood
+! 5 %fhook-blood-exec
+! 5 %fhook-blood-lint
+
+## NAME
+
+|%fhook-blood-exec
+  %fhook-blood-exec - command to execute Blood files
+|%fhook-blood-lint
+  %fhook-blood-lint - linting command for Blood files
+$a
+
+## SYNOPSIS
+
+
+  blood - Blood programming language file hook
+  __%fhook-blood-exec__  
+  __%fhook-blood-lint__  
+
+
+## FILES
+
+
+  __hkblood.emf__ - Blood programming language hook definition  
+  __blood.etf__ - Blood programming language template file
+  __blood.eaf__ - Blood programming language abbreviation file
+
+## EXTENSIONS
+
+
+  __.blood__ - Blood source file
+
+
+## MAGIC STRINGS
+
+
+  __-!- Blood -!-__
+  
+  >  MicroEmacs specific tag written into the header of new Blood files by
+     the __blood.etf__ template.
+
+
+## DESCRIPTION
+
+
+  The __blood__ file hook provides syntax hilighting, folding, item listing,
+  abbreviations and indentation support for the Blood programming language.
+  See [blood-lang.org](https://blood-lang.org/) for the language reference.
+
+  __General Editing__
+  
+  >  On creating a new file, a new header is automatically included into
+     the file.
+
+  __Hilighting__
+  
+  >  The hilighting features allow keywords, types, comments, strings,
+     character literals, raw and block strings, attributes and numeric
+     literals of the language to be differentiated and rendered in
+     different colors.
+
+  __Auto Layout__
+  
+  >  The [indentation mechanism](indent(2)) is enabled which performs automatic
+     layout of the text. [restyle-region(3)](restyle-region(3)) and [restyle-buffer(3)](restyle-buffer(3)) are
+     available to reformat (re-layout) selected sections of the buffer, or
+     the whole buffer, respectively based on the curly braces.
+
+  __Folding and Information Hiding__
+  
+  >  Generic folding is enabled within the Blood files. The folds occur about
+     functions, structs, enums, traits, implementations, services and test
+     blocks delimited by curly braces.
+
+  __Navigation via Item List__
+
+  >  The Blood mode offers beside folding as well support for displaying an
+     outline of the functions, structs, enums, traits, implementations,
+     services, namespaces and tests of the Blood file for easy navigation
+     using the [item-list(3)](item-list(3)) command. 
+
+  __Abbreviations__
+
+  >  The installation comes with a default abbreviation file for Blood file
+     editing which can be used by writing short abbreviations like
+     _"if"_, _"fn"_, _"st"_ (struct) or _"mt"_ (match) - and then
+     pressing the key-binding for the [expand-abbrev-handle(3)](expand-abbrev-handle(3)) command.
+     The list of abbreviations can be used interactively in the GUI version of
+     MicroEmacs using the [abbrev-list(3)](abbrev-list(3)) command.
+
+  __Executing and Linting__
+  
+  > __%fhook-blood-exec__ - The command to execute the current Blood file, default
+       is set to _"blood run \"%f\""_ where %f represents the file name  
+  > __%fhook-blood-lint__ - The command to check/lint the current Blood file, 
+       default is set to _"blood check \"%f\""_ 
+  
+  > The settings assume that the _blood_ compiler is available via the _PATH_
+    environment variable. The installer normally links the compiler to
+    _~/.blood/bin/blood_ which is used automatically when the command
+    cannot be found on the _PATH_.
+
+  > These global variables should be changed if necessary usually within your _USERNAME.emf_ 
+    or the _myblood.emf_ file. 
+
+   __Notes__
+
+   >  No __%fhook-blood-format__ is declared because the Blood command line has
+      no __fmt__ verb. The __blood lint --fix__ command is deliberately not
+      used either since it rewrites the file behind the editor's back.
+
+   >  __blood check__ type-checks the whole package or workspace in which the
+      file was found, not just the file named on the command line. A broken
+      sibling file will therefore show up in the __*file-lint*__ buffer even
+      when the checked file itself is fine.
+
+   >  Pin constants such as _#ff00ff_ are rendered with the _constant_
+      hilight color; the regular numeric literals and their _0x_, _0o_ and
+      _0b_ spellings are colored the same way.
+
+## SEE ALSO
+
+
+  [Supported File Types](MicroEmacs - Supported File Types),
+  [expand-abbrev-handle(3)](expand-abbrev-handle(3)), [abbrev-list(3)](abbrev-list(3)), [collapse-all(3)](collapse-all(3)), 
+  [collapse-current(3)](collapse-current(3)), [find-tag(2)](find-tag(2)), [file-exec(3)](file-exec(3)), 
+  [file-lint(3)](file-lint(3)).
 !! me-id: m2nar013
 ! 2 nanoEmulation
 ## NANO EMULATION
