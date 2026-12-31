@@ -1,0 +1,41 @@
+// -!- Blood -!- 
+// https://bloodbyexample.com/vec
+// By Jakob Lorz | source | CC-BY-4.0 
+// Inspired by Go by Example (Mark McGranaghan under CC-BY-3.0) 
+
+namespace vec
+
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+
+    let s: Vec<str> = []
+    std.sys.Stdio.write_out("empty: $s\n")?
+    std.sys.Stdio.write_out("len: ${s.len()}\n")?
+
+    s.push("a")
+    s.push("b")
+    s.push("c")
+    std.sys.Stdio.write_out("set: $s\n")?
+
+    std.sys.Stdio.write_out("get: ${s[2]}\n")?
+    std.sys.Stdio.write_out("cloned: ${s.get_cloned(1) ?? ""}\n")?
+
+    std.sys.Stdio.write_out("len: ${s.len()}\n")?
+
+    std.sys.Stdio.write_out("has: ${s.contains("b")}\n")?
+
+    s.push("d")
+    let extra = "e"
+    s.push(move extra)
+    std.sys.Stdio.write_out("apd: $s\n")?
+
+    let last = s.pop() ?? ""
+    std.sys.Stdio.write_out("pop: $last\n")?
+    std.sys.Stdio.write_out("after: $s\n")?
+
+    let nums: Vec<u64> = [3, 1, 2]
+    nums.sort()
+    std.sys.Stdio.write_out("sorted: $nums\n")?
+
+    s.clear()
+    std.sys.Stdio.write_out("clear: $s\n")?
+}

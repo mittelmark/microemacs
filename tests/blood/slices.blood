@@ -1,0 +1,29 @@
+// -!- Blood -!- 
+// https://bloodbyexample.com/slices
+// By Jakob Lorz | source | CC-BY-4.0 
+// Inspired by Go by Example (Mark McGranaghan under CC-BY-3.0)
+
+namespace slices
+
+fn sum(xs: [i64]) -> i64 {
+    let total = 0
+    for x in xs {
+        total += x
+    }
+    total
+}
+
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    let s: Vec<i64> = [0, 1, 2, 3, 4, 5]
+
+    let sl = s[2..5]
+    std.sys.Stdio.write_out("sl: ${sl.to_vec()}\n")?
+
+    std.sys.Stdio.write_out("len: ${sl.len()}\n")?
+    std.sys.Stdio.write_out("sum: ${sum(sl)}\n")?
+
+    let pre = s[..2]
+    std.sys.Stdio.write_out("pre: ${pre.to_vec()}\n")?
+    let suf = s[1..]
+    std.sys.Stdio.write_out("suf: ${suf.to_vec()}\n")?
+}

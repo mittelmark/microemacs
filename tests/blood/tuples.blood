@@ -1,0 +1,24 @@
+// -!- Blood -!- 
+// https://bloodbyexample.com/tuples
+// by Jakob Lorz | source | CC-BY-4.0 
+// Inspired by Go by Example (Mark McGranaghan under CC-BY-3.0) 
+
+namespace tuples
+
+fn vals() -> (i64, i64) {
+    (3, 7)
+}
+
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+
+    let (a, b) = vals()
+    std.sys.Stdio.write_out("$a\n")?
+    std.sys.Stdio.write_out("$b\n")?
+
+    let pair = vals()
+    std.sys.Stdio.write_out("${pair.0}\n")?
+    std.sys.Stdio.write_out("${pair.1}\n")?
+
+    let (_, c) = vals()
+    std.sys.Stdio.write_out("$c\n")?
+}

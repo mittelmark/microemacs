@@ -1,0 +1,27 @@
+// -!- Blood -!- 
+// https://bloodbyexample.com/recursion
+// by Jakob Lorz | source | CC-BY-4.0 
+// Inspired by Go by Example (Mark McGranaghan under CC-BY-3.0) 
+
+namespace recursion
+
+fn fact(n: u64) -> u64 {
+    if n == 0 {
+        1
+    } else {
+        n * fact(n - 1)
+    }
+}
+
+fn fib(n: u64) -> u64 {
+    if n < 2 {
+        n
+    } else {
+        fib(n - 1) + fib(n - 2)
+    }
+}
+
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    std.sys.Stdio.write_out("${fact(7)}\n")?
+    std.sys.Stdio.write_out("${fib(7)}\n")?
+}

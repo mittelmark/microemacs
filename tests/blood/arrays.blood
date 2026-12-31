@@ -1,0 +1,38 @@
+// -!- Blood -!- 
+// https://bloodbyexample.com/arrays
+// By Jakob Lorz | source | CC-BY-4.0 
+// Inspired by Go by Example (Mark McGranaghan under CC-BY-3.0) 
+
+namespace arrays
+
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+
+    let a: [i64; 5] = [0, 0, 0, 0, 0]
+    std.sys.Stdio.write_out("emp: ${a.to_vec()}\n")?
+
+    a[4] = 100
+    std.sys.Stdio.write_out("set: ${a.to_vec()}\n")?
+    std.sys.Stdio.write_out("get: ${a[4]}\n")?
+
+    std.sys.Stdio.write_out("len: ${a.len()}\n")?
+
+    let b: [i64; 5] = [1, 2, 3, 4, 5]
+    std.sys.Stdio.write_out("dcl: ${b.to_vec()}\n")?
+    let c: [i64; 5] = [0; 5]
+    std.sys.Stdio.write_out("fill: ${c.to_vec()}\n")?
+
+    let two_d: [[i64; 3]; 2] = [[0; 3]; 2]
+    for i in 0..2 {
+        for j in 0..3 {
+            two_d[i][j] = (i + j).to_i64()
+        }
+    }
+    let r0 = two_d[0].to_vec()
+    let r1 = two_d[1].to_vec()
+    std.sys.Stdio.write_out("2d: [$r0, $r1]\n")?
+
+    two_d = [[1, 2, 3], [1, 2, 3]]
+    r0 = two_d[0].to_vec()
+    r1 = two_d[1].to_vec()
+    std.sys.Stdio.write_out("2d: [$r0, $r1]\n")?
+}
