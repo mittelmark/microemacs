@@ -1,0 +1,22 @@
+// -!- Blood -!- 
+// https://bloodbyexample.com/functions
+// by Jakob Lorz | source | CC-BY-4.0 
+// Inspired by Go by Example (Mark McGranaghan under CC-BY-3.0) 
+namespace functions
+
+fn plus(a: i64, b: i64) -> i64 {
+    a + b
+}
+
+fn plus_plus(a: i64, b: i64, c: i64) -> i64 {
+    return a + b + c
+}
+
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+
+    let res = plus(1, 2)
+    std.sys.Stdio.write_out("1+2 = $res\n")?
+
+    res = plus_plus(1, 2, 3)
+    std.sys.Stdio.write_out("1+2+3 = $res\n")?
+}

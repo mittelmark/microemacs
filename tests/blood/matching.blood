@@ -1,0 +1,33 @@
+// -!- Blood -!- 
+// https://bloodbyexample.com/match
+// by Jakob Lorz | source | CC-BY-4.0 
+// Inspired by Go by Example (Mark McGranaghan under CC-BY-3.0) 
+
+namespace matching
+
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+
+    let i: u64 = 2
+    let word = match i {
+        1 => "one",
+        2 => "two",
+        3 => "three",
+        _ => "?",
+    }
+    std.sys.Stdio.write_out("Write $i as $word\n")?
+
+    let day: u64 = 6
+    let when = match day {
+        6 | 7 => "weekend",
+        _ => "weekday",
+    }
+    std.sys.Stdio.write_out("It's the $when\n")?
+
+    let n: i64 = 4
+    let kind = match n {
+        x if x > 0 => "positive",
+        x if x < 0 => "negative",
+        _ => "zero",
+    }
+    std.sys.Stdio.write_out("$n is $kind\n")?
+}
