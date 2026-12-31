@@ -1,0 +1,34 @@
+// -!- Blood -!- 
+// https://bloodbyexample.com/looping
+// by Jakob Lorz | source | CC-BY-4.0 
+// Inspired by Go by Example (Mark McGranaghan under CC-BY-3.0) 
+namespace looping
+
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+
+    let i: u64 = 1
+    while i <= 3 {
+        std.sys.Stdio.write_out("$i\n")?
+        i += 1
+    }
+
+    for j in 0..3 {
+        std.sys.Stdio.write_out("$j\n")?
+    }
+
+    for i in 1..=3 {
+        std.sys.Stdio.write_out("inclusive $i\n")?
+    }
+
+    loop {
+        std.sys.Stdio.write_out("loop\n")?
+        break
+    }
+
+    for n in 0..6 {
+        if n % 2 == 0 {
+            continue
+        }
+        std.sys.Stdio.write_out("$n\n")?
+    }
+}

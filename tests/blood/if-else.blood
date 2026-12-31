@@ -1,0 +1,32 @@
+// -!- Blood -!- 
+// https://bloodbyexample.com/if-else
+// by Jakob Lorz | source | CC-BY-4.0 
+// Inspired by Go by Example (Mark McGranaghan under CC-BY-3.0)
+namespace if_else
+
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+
+    if 7u64 % 2 == 0 {
+        std.sys.Stdio.write_out("7 is even\n")?
+    } else {
+        std.sys.Stdio.write_out("7 is odd\n")?
+    }
+
+    if 8u64 % 4 == 0 {
+        std.sys.Stdio.write_out("8 is divisible by 4\n")?
+    }
+
+    if 8u64 % 2 == 0 || 7u64 % 2 == 0 {
+        std.sys.Stdio.write_out("either 7 or 8 is even\n")?
+    }
+
+    let num: i64 = 9
+    let msg = if num < 0 {
+        "is negative"
+    } else if num < 10 {
+        "has 1 digit"
+    } else {
+        "has multiple digits"
+    }
+    std.sys.Stdio.write_out("$num $msg\n")?
+}
