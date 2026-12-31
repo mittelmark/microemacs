@@ -1,0 +1,20 @@
+// https://bloodbyexample.com/constants
+// by Jakob Lorz | source | CC-BY-4.0 | 
+// Inspired by Go by Example (Mark McGranaghan under CC-BY-3.0) 
+namespace constants
+
+pub const S: str = "constant"
+
+pub const N: u64 = 500000000
+
+pub const D: f64 = 3.0e20 / N.to_f64()
+
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    std.sys.Stdio.write_out("$S\n")?
+    std.sys.Stdio.write_out("$D\n")?
+
+    std.sys.Stdio.write_out("${D.to_i64()}\n")?
+
+    let line = "${std.path.ROOTS[0]} ${std.path.ROOTS[1]}"
+    std.sys.Stdio.write_out("$line\n")?
+}

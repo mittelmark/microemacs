@@ -1,0 +1,24 @@
+// https://bloodbyexample.com/variables
+// by Jakob Lorz | source | CC-BY-4.0 | 
+// Inspired by Go by Example (Mark McGranaghan under CC-BY-3.0) 
+namespace variables
+
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+
+    let a = "initial"
+    std.sys.Stdio.write_out("$a\n")?
+    
+    let b: i64 = 1
+    let c: i64 = 2
+    std.sys.Stdio.write_out("$b $c\n")?
+    
+    let d = true
+    std.sys.Stdio.write_out("$d\n")?
+    
+    let e: i64 = 0
+    std.sys.Stdio.write_out("$e\n")?
+    
+    let f = "pear"
+    f = "apple"
+    std.sys.Stdio.write_out("$f\n")?
+}
