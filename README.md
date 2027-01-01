@@ -948,3 +948,8 @@ Here the link to the original Jasspa MicroEmacs [README](README).
 
 MicroEmacs  is released with the GPL, see the file  [license.txt](license.txt)
 and [COPYING](COPYING).
+
+The bundled `bfs/miniz.h` and `bfs/miniz.c` implementations use
+[miniz 3.1.2](https://github.com/richgel999/miniz), by Rich Geldreich.
+miniz is public-domain software under the Unlicense statement included in
+`bfs/miniz.h`.

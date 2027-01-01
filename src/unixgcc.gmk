@@ -154,8 +154,8 @@ CCFLAGSR = -O3 -DNDEBUG=1 -Wall -Wno-uninitialized -Wno-restrict -Wno-stringop-t
 CCFLAGSD = -g -Wall -Wno-restrict -Wno-stringop-truncation -Wno-stringop-overflow -Wno-format-overflow
 LDFLAGSR =
 X11INC   = -I/usr/X11/include
-WINDOW_LIBS = -L/usr/X11R6/lib -lX11 -lz $(MAKEWINLIBS)
-CONSOLE_LIBS  = -lncurses -lz
+WINDOW_LIBS = -L/usr/X11R6/lib -lX11 $(MAKEWINLIBS)
+CONSOLE_LIBS  = -lncurses
 CONSOLE_DEFS  = -D_USE_NCURSES -D_USETPARM
 endif
 
@@ -180,13 +180,13 @@ endif
 ifeq "$(BCOR)" "ne"
 
 BCOR_CDF = -D_NANOEMACS
-PRGLIBS  = -lz
+PRGLIBS =
 
 else
 
 BCOR=me
 BCOR_CDF =
-PRGLIBS  = -lz
+PRGLIBS =
 
 endif
 

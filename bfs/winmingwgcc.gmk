@@ -87,8 +87,8 @@ endif
 # On MSYS2, use the MinGW gcc that has Windows headers
 CC=		gcc
 CFLAGS=		-g -O0 -D_WIN32 -I. -Iwin32/include
-# For native MSYS2 builds, use system zlib (not win32/lib/libz.a)
-LIBS=		-fstack-protector -lssp -lz
+# Native MSYS2 build using the bundled miniz implementation.
+LIBS=		-fstack-protector -lssp
 #
 # Some useful commands
 #
@@ -100,6 +100,7 @@ RMDIR=          rm -r -f
 #
 BFSSRC=	bfsutil.c \
 		bfs.c \
+		miniz.c \
 		uappend.c \
 		ubuild.c \
 		ucopy.c \
@@ -133,7 +134,7 @@ spotless:	clean
 		$(RM) core
 		$(RM) tags
 $(BFS):		$(OUTDIR) $(PRGOBJS)
-		$(CC) $(CFLAGS) -o $@ $(PRGOBJS) -fstack-protector -lssp -lz
+		$(CC) $(CFLAGS) -o $@ $(PRGOBJS) -fstack-protector -lssp
 		cp $(BFS) .
 #
 $(PRGOBJS): $(PRGHDRS) 

@@ -86,12 +86,12 @@ endif
 ifeq "$(BCOR)" "ne"
 
 BCOR_CDF = -D_NANOEMACS
-PRGLIBS  = -lz
+PRGLIBS =
 
 else
 
 BCOR=me
-PRGLIBS  = -lz
+PRGLIBS =
 
 endif
 

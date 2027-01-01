@@ -48,6 +48,7 @@ RMDIR=          rm -r -f
 #
 BFSSRC=		bfsutil.c \
 		bfs.c \
+		miniz.c \
 		uappend.c \
 		ubuild.c \
 		ucopy.c \
@@ -80,7 +81,7 @@ spotless:	clean
 		$(RM) core
 		$(RM) tags
 $(BFS):		$(OUTDIR) $(PRGOBJS)
-		$(CC) $(CFLAGS) -o $@ $(PRGOBJS) -fstack-protector -lssp -Lwin32/lib -lz
+		$(CC) $(CFLAGS) -o $@ $(PRGOBJS) -fstack-protector -lssp
 		cp $(BFS) .
 #
 $(PRGOBJS): $(PRGHDRS) 

@@ -16,6 +16,8 @@ Current version: **v09.12.27b1** (defined in `src/evers.h`).
 - Emacs-like keybindings (CUA bindings also available via `jeany.emf`)
 - Extensible via its own ME macro language
 - Single-file standalone executables via BFS (Built-in File System)
+- BFS compression/decompression is implemented with bundled miniz 3.1.2
+  (`bfs/miniz.h`, `bfs/miniz.c`, and `src/miniz.h`) rather than external zlib
 - 45+ color themes (Dracula, Solarized, Ayu, etc.)
 - 80+ file hooks for syntax highlighting
 - Built-in spell checking, code folding, git integration
@@ -482,7 +484,8 @@ functionName(int arg)
 | `undo.c` | Undo/redo |
 | `window.c` | Window management |
 | `word.c` | Word operations |
-| `bfs.c` | Built-in File System (embedding support) |
+| `bfs.c` | Built-in File System embedded-reader support |
+| `miniz.h` | Bundled miniz 3.1.2 deflate/inflate implementation for BFS and ME09 |
 
 ### Platform-Specific Terminal Files
 
@@ -597,7 +600,8 @@ These are included by headers to generate lookup tables:
 - `jasspa/spelling/` - Spelling dictionaries (English)
 - `jasspa/pixmaps/` - Icons (XPM, PNG formats)
 - `jasspa/contrib/` - Contributed/user macro files
-- `bfs/` - Built-in File System tool (embeds macros into executables)
+- `bfs/` - Built-in File System tool (embeds macros into executables); uses
+  bundled `miniz.h`/`miniz.c`, with no external zlib dependency
 - `bin/` - Helper scripts (install, fonts, themes, `ehf2md.tcl`)
 - `makefiles/` - Top-level build makefiles (dispatcher, `unixgcc.gmk`, …)
 - `doc/` - Documentation (`me.smd` + `history.smd` → `me-full.smd` → `me.ehf`)

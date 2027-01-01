@@ -44,6 +44,12 @@
 
 ## Development History 
 
+  - [270101] - Removed the external zlib dependency from BFS and ME09. BFS
+               compression/decompression and the embedded reader now use the
+               bundled public-domain miniz 3.1.2 implementation. Fixed BFS
+               extraction of short files, lookup of names sorting before "." and
+               "..", and creation of empty directories (tickets 45-47).
+
   - [261118] - MicroEmacs v09.12.27b1: fixed replacement of misspelled UTF-8
                words containing umlauts or other multibyte characters. 
 

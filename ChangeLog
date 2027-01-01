@@ -11,6 +11,17 @@
 >
 >  Authors:      : John Green, Steven Phillips, Detlef Groth, MiMo-2.5, MiMo 2.6-Flash
 
+## 2027
+
+  [270101] - BFS zlib removal and bug fixes. BFS compression/decompression and
+               the embedded ME09 BFS reader now use bundled miniz 3.1.2 code,
+               removing the external zlib dependency. Fixed short-file extraction
+               so no 2048-byte garbage is appended, directory name lookup for
+               names sorting before "."/"..", and building empty directories.
+               Files: bfs/*.c, bfs/*.gmk, bfs/Makefile*, src/bfs.c,
+               src/miniz.h, src/*.gmk, src/*.mak, doc/tickets.md,
+               doc/front.smd, README.md
+
 ## 2026
 
   [261118] - UTF-8 spelling replacement fix. The spell dialog now replaces
