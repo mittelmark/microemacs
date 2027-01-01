@@ -28,7 +28,7 @@
 # Define the build definitions.
 #
 CFLAGS=		-g -O0
-LIBS=		-lz
+LIBS=
 #
 # Some useful commands
 #
@@ -38,6 +38,7 @@ RM=		rm -f
 #
 BFSSRC=		bfsutil.c \
 		bfs.c \
+		miniz.c \
 		uappend.c \
 		ubuild.c \
 		ucopy.c \
@@ -68,7 +69,7 @@ spotless:	clean
 # Rules for the bfsbuild utility.
 #
 $(BFS):		$(BFSOBJ)
-		$(CC) $(CFLAGS) -o $@ $(BFSOBJ) -lz
+		$(CC) $(CFLAGS) -o $@ $(BFSOBJ)
 #
 bfs.o:		bfs.h
 bfsutil.o:	bfs.h bfsutil.h

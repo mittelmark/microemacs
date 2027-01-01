@@ -22,6 +22,9 @@ project guidance in `AGENTS.md` when more detail is needed.
 - For documentation, edit source files, not generated output. In `doc/`, edit
   `front.smd`, `history.smd`, `faq.smd`, or `reference.smd`, never
   `me-full.smd`.
+- BFS and embedded ME09 archive support use bundled miniz 3.1.2 code, not an
+  external zlib library. Keep the implementation and platform build rules
+  synchronized between `bfs/` and `src/`.
 
 ## Build and test
 

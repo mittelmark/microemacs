@@ -106,7 +106,7 @@ bfs_xfile (int options, char *fsysname, char *archpath)
             nread = fread (buf, 1, sizeof (buf), rfp);
             if (nread > 0)
             {
-                nwrite = fwrite (buf, 1, sizeof (buf), wfp);
+                nwrite = fwrite (buf, 1, nread, wfp);
                 if ((error == 0) && (nwrite != nread))
                     error = 1;
                 total += nwrite;

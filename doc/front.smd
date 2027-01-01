@@ -4171,6 +4171,14 @@
   Thanks to everybody else that has used and abused it locally feeding back
   comments and preferences, wishes and desires.
 
+  __Third-party code__
+
+  The BFS tool and the built-in BFS reader use the miniz 3.1.2 implementation
+  of RFC 1950/RFC 1951 deflate and inflate by Rich Geldreich. miniz is
+  public-domain software under the included Unlicense statement. It replaces
+  the previous external zlib dependency for MicroEmacs archive compression and
+  decompression.
+
 
 ## And Finally ....
 

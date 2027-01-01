@@ -28,7 +28,9 @@
 #include <stdio.h>
 #include <string.h>
 #include <stdlib.h>
-#include <zlib.h>
+#define MINIZ_HEADER_FILE_ONLY
+#define MINIZ_NO_ARCHIVE_APIS
+#include "miniz.h"
 
 #include "bfs.h"
 
@@ -917,12 +919,6 @@ bnode_find (FILE *fp, bfs_t bfs, size_t bno, char *name)
                 {
                     BFS_DEBUG (("bnode_find@ Found match %d\n", bno));
                     bno = dirent.bno;
-                    break;
-                }
-                else if (ii < 0)
-                {
-                    BFS_DEBUG (("bnode_find@ Failed match\n"));
-                    status = -1;
                     break;
                 }
             }

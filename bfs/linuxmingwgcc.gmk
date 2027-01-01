@@ -64,7 +64,7 @@ CFLAGS=		-g -O0 -D_WIN32 -DNO_BFS_UNISTD_STUBS -I. -Iwin32/include
 ifeq "$(BDIST)" "ucrt64"
 CFLAGS+= $(if $(UCRT_SUPPORTED),-mcrtdll=ucrt,) # -mcrtdll=ucrt
 endif
-LIBS=		-fstack-protector -lssp -lz #win32/lib/libz.a
+LIBS=		-fstack-protector -lssp
 #
 # Some useful commands
 #
@@ -76,6 +76,7 @@ RMDIR=          rm -r -f
 #
 BFSSRC=	bfsutil.c \
 		bfs.c \
+		miniz.c \
 		uappend.c \
 		ubuild.c \
 		ucopy.c \
@@ -108,7 +109,7 @@ spotless:	clean
 		$(RM) core
 		$(RM) tags
 $(BFS):		$(OUTDIR) $(PRGOBJS)
-		$(CC) $(CFLAGS) -o $@ $(PRGOBJS) -fstack-protector -lssp -Lwin32/lib -lz
+		$(CC) $(CFLAGS) -o $@ $(PRGOBJS) -fstack-protector -lssp
 		cp $(BFS) .
 #
 $(PRGOBJS): $(PRGHDRS)

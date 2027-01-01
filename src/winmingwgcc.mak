@@ -112,7 +112,7 @@ endif
 else
 OUTTAG   = msys64win
 endif
-LDLIBSB  = -lshell32 -luser32 -lgdi32 -lwinspool -lcomdlg32 -ladvapi32 -Wl,-Bstatic -lz -Wl,-Bdynamic
+LDLIBSB  = -lshell32 -luser32 -lgdi32 -lwinspool -lcomdlg32 -ladvapi32
 else ifeq "$(BDIST)" "msys2unix"
 # Unix-like build for mintty (uses ncurses, like Cygwin)
 ifdef MSYSTEM
@@ -128,7 +128,7 @@ endif
 else
 OUTTAG   = msys64unix
 endif
-LDLIBSB  = -lncurses -lz
+LDLIBSB  = -lncurses
 else
 # Default MSYS2 build (dynamic zlib)
 ifdef MSYSTEM
@@ -144,7 +144,7 @@ endif
 else
 OUTTAG   = msys64msys
 endif
-LDLIBSB  = -lshell32 -luser32 -lgdi32 -lwinspool -lcomdlg32 -ladvapi32 -lz
+LDLIBSB  = -lshell32 -luser32 -lgdi32 -lwinspool -lcomdlg32 -ladvapi32
 endif
 CC       = gcc
 RC       = windres
@@ -261,7 +261,7 @@ endif
 # msys2unix GUI builds need Windows libraries (like mingw64), not ncurses
 ifneq "$(BDIST)-$(BTYP)" "msys2unix-c"
 ifeq "$(BDIST)" "msys2unix"
-LDLIBSB  = -lshell32 -luser32 -lgdi32 -lwinspool -lcomdlg32 -ladvapi32 -lz
+LDLIBSB  = -lshell32 -luser32 -lgdi32 -lwinspool -lcomdlg32 -ladvapi32
 endif
 endif
 

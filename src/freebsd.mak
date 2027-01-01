@@ -62,7 +62,7 @@ NANOEMACS_DEFS= -D_NANOEMACS
 LDDEBUG       =
 LDOPTIMISE    =
 LDFLAGS       =
-LIBS          = -lz
+LIBS          =
 WINDOW_X11LIB = $(MAKEWINLIBS) -L/usr/local/lib -lX11
 
 BTYP          ?= cw

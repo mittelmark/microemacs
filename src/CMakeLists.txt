@@ -3,6 +3,7 @@ option(ENABLE_GUI "Build GUI" ON)
 set (SRCS abbrev.c
           basic.c
           bind.c
+          bfs.c
           buffer.c
           crypt.c
           dirlist.c

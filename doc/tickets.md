@@ -1319,3 +1319,54 @@ conversion and accent handling. The converter should at least support:
 This work is intentionally separate from the `.edf` runtime format. Hunspell
 dictionaries should remain explicit optional downloads and must not be added
 to the default distribution.
+
+## Ticket 45: BUG - bfs `-f` extracts 2048 garbage bytes for short files (DONE)
+
+`bfs -f` (extract-file, `bfs_extractfile()` in `bfs/uxfile.c`) writes the
+whole 2048-byte output buffer no matter how much of it was filled:
+
+```c
+if ((nwrite = fwrite (buf, 1, sizeof (buf), wfp)) != (size_t) nread)
+{
+    status = -2;
+}
+```
+
+(`bfs/uxfile.c:109`). For a file shorter than 2048 bytes it appends up to
+2047 bytes of buffer garbage after the payload and counts them as written
+(`total += nwrite`), so the extraction report overstates the size. The
+The C implementation now writes only `nread` bytes and adds `nwrite` to the
+total, matching the Blood port in `bfs/blood/ops.blood`.
+
+## Ticket 46: BUG - bfs name lookup fails for names sorting before `.` (DONE)
+
+`bnode_find()` in `bfs/bfs.c` scans a directory with an early byte-wise
+break:
+
+```c
+if (strcmp (dirent.name, name) < 0)
+    break;                 /* stops at the first lower entry */
+```
+
+(`bfs/bfs.c:856`, `bfs.c:905`). Because `bfs_readdir()` synthesises `.` and
+`..` entries that sort after `!`, `-`, `/` and similar characters, a
+directory containing a name like `!foo` or `-a` reports the child as
+missing - `bfs -i` / `bfs -f` print `bfs_stat: FAILED on ...` and refuse to
+read files that are actually inside the archive. The C implementation now continues the full directory scan after every
+non-match; it no longer treats a lexically lower entry as proof that the
+name is absent. The Blood port in `bfs/blood/archive.blood` (`bfs.find`) uses
+the same full-scan approach.
+
+## Ticket 47: BUG - bfs build of an empty directory SIGABRTs (DONE)
+
+`buildDirectory()` in `bfs/ubuild.c` ends with
+
+```c
+node->data_len = pp - node->data;
+assert (node->data_len != 0);      /* bfs/ubuild.c:962 */
+```
+
+The C implementation now permits `data_len = 0`, initializes the node-write
+byte count to zero, and emits a valid empty directory node. The reader already
+handles `start_ptr == NULL` as an empty directory. The Blood port in
+`bfs/blood/build.blood` uses the matching `data_len = 0` representation.

@@ -33,7 +33,7 @@
 #
 CC=		gcc
 CFLAGS=		-g -O0 -D_WIN32 -I. -Iwin32/include -I../3rdparty/zlib
-LIBS=		-fstack-protector -lssp -lz #win32/lib/libz.a
+LIBS=		-fstack-protector -lssp
 #
 # Some useful commands
 #
@@ -43,6 +43,7 @@ RM=		rm -f
 #
 BFSSRC=		bfsutil.c \
 		bfs.c \
+		miniz.c \
 		uappend.c \
 		ubuild.c \
 		ucopy.c \

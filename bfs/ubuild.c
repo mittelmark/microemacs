@@ -28,7 +28,9 @@
 #include "bfsutil.h"
 
 /* Compression */
-#include <zlib.h>
+#define MINIZ_HEADER_FILE_ONLY
+#define MINIZ_NO_ARCHIVE_APIS
+#include "miniz.h"
 
 /*
  * TODO: Sort the problem.
@@ -959,7 +961,6 @@ buildDirectory (bfsNode_t *node)
 
         /* Set the data length. */
         node->data_len = pp - node->data;
-        assert (node->data_len != 0);
         assert (node->data_len <= buf_size);
         BFS_DEBUG (("Dir Allocate = %p@%d ?%d\n",
                     node->data, (int)(node->data_len), buf_size));
@@ -1188,7 +1189,7 @@ nodeCompress (bfsNode_t *node)
 static void
 nodeWrite (bfsfp_t *bfsfp, bfsNode_t *node)
 {
-    off_t datum;
+    off_t datum = 0;
     int encoding;
     int aux_flag;
     FILE *fp;
@@ -1253,6 +1254,7 @@ nodeWrite (bfsfp_t *bfsfp, bfsNode_t *node)
     }
 
     /* Put the data_bytes */
+    datum = 0;
     if (fp != NULL)
     {
         datum = bfsfpPutfp (bfsfp, fp);

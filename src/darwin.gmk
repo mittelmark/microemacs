@@ -59,7 +59,7 @@ NANOEMACS_DEFS= -D_NANOEMACS
 LDDEBUG       =
 LDOPTIMISE    =
 LDFLAGS       =
-LIBS          = -lz
+LIBS          =
 CONSOLE_LIBS  = -ltermcap
 WINDOW_LIBS   = $(MAKEWINLIBS) $(XFT_LIBS) -L/usr/X11R6/lib -lX11
 #

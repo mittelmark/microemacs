@@ -139,7 +139,7 @@ endif
 CCFLAGSD = -g -D_DEBUG
 LDDEFS   =
 LDFLAGSD = -g
-LDLIBSB  = -lshell32 -luser32 -lgdi32 -lwinspool -lcomdlg32 -ladvapi32 -Wl,-Bstatic -lz -Wl,-Bdynamic
+LDLIBSB  = -lshell32 -luser32 -lgdi32 -lwinspool -lcomdlg32 -ladvapi32
 
 ARFLAGSR = rcs
 ARFLAGSD = rcs
