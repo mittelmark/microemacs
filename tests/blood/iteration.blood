@@ -1,0 +1,54 @@
+// -!- Blood -!- 
+// https://bloodbyexample.com/iteration
+// By Jakob Lorz | source | CC-BY-4.0 
+// Inspired by Go by Example (Mark McGranaghan under CC-BY-3.0) 
+
+namespace iteration
+
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+
+    let nums: Vec<u64> = [2, 3, 4]
+    let sum = 0
+    for x in nums {
+        sum += x
+    }
+    std.sys.Stdio.write_out("sum: $sum\n")?
+
+    for i in 0..nums.len() {
+        if nums[i] == 3 {
+            std.sys.Stdio.write_out("index: $i\n")?
+        }
+    }
+
+    for x in mut nums {
+        x += 1
+    }
+    std.sys.Stdio.write_out("mut: $nums\n")?
+
+    let m = Map.new<str, str>()
+    m.insert("a", "apple")
+    m.insert("b", "banana")
+    m.for_each { k, v =>
+        std.sys.Stdio.write_out("$k -> $v\n")?
+    }
+    for k in m.keys_view() {
+        std.sys.Stdio.write_out("key: $k\n")?
+    }
+
+    let s = Set.new<u64>()
+    s.insert(7)
+    s.insert(9)
+    for x in s.items_view() {
+        std.sys.Stdio.write_out("item: $x\n")?
+    }
+
+    for c: u32 in "hi".chars() {
+        std.sys.Stdio.write_out("$c\n")?
+    }
+
+    let acc = 0
+    for x in move nums {
+        acc += x
+    }
+    std.sys.Stdio.write_out("moved: $acc\n")?
+}

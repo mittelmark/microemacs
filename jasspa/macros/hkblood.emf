@@ -43,7 +43,7 @@ set-variable .fhook-blood.collapse-mclose "1"
 set-variable .fhook-blood.collapse-mnext "-1"
 
 ; Item list (outline)
-set-variable .fhook-blood.item-list-s1 "^[ \t]*\\(pub[ \t]+\\)?fn[ \t]+\\(\\w+\\)"
+set-variable .fhook-blood.item-list-s1 "^[ \t]*\\(pub[ \t]+\\)?fn[ \t]+\\(\\w+\\)[ \t]*("
 set-variable .fhook-blood.item-list-r1 "Func \ecB\\2\ecA"
 set-variable .fhook-blood.item-list-s2 "^[ \t]*\\(pub[ \t]+\\)?struct[ \t]+\\(\\w+\\)"
 set-variable .fhook-blood.item-list-r2 "Strc \ecB\\2\ecA"
@@ -59,6 +59,8 @@ set-variable .fhook-blood.item-list-s7 "^[ \t]*namespace[ \t]+\\(\\w+\\)"
 set-variable .fhook-blood.item-list-r7 "Nsps \ecB\\1\ecA"
 set-variable .fhook-blood.item-list-s8 "^[ \t]*test[ \t]+\"\\(.+\\)\""
 set-variable .fhook-blood.item-list-r8 "Test \ecB\\1\ecA"
+set-variable .fhook-blood.item-list-s9 "^[ \t]*\\(pub[ \t]+\\)?fn[ \t]+\\(\\w+\\.\\w+\\)"
+set-variable .fhook-blood.item-list-r9 "Meth \ecB\\2\ecA"
 
 !if &not &exist .hilight.blood
     set-variable .hilight.blood &pinc .hilight.next 1

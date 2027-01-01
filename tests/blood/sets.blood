@@ -1,0 +1,27 @@
+// -!- Blood -!- 
+// https://bloodbyexample.com/sets
+// by Jakob Lorz | source | CC-BY-4.0 
+// Inspired by Go by Example (Mark McGranaghan under CC-BY-3.0) 
+
+namespace sets
+
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+
+    let s = Set.new<str>()
+
+    s.insert("peach")
+    s.insert("apple")
+    std.sys.Stdio.write_out("set: $s\n")?
+    std.sys.Stdio.write_out("dup: ${s.insert("peach")}\n")?
+    std.sys.Stdio.write_out("len: ${s.len()}\n")?
+
+    std.sys.Stdio.write_out("has: ${s.contains("apple")}\n")?
+
+    for x in s.items_view() {
+        std.sys.Stdio.write_out("item: $x\n")?
+    }
+
+    s.remove("apple")
+    std.sys.Stdio.write_out("set: $s\n")?
+    std.sys.Stdio.write_out("has: ${s.contains("apple")}\n")?
+}

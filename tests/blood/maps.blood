@@ -1,0 +1,37 @@
+// -!- Blood -!- 
+// https://bloodbyexample.com/maps
+// by Jakob Lorz | source | CC-BY-4.0 
+// Inspired by Go by Example (Mark McGranaghan under CC-BY-3.0) 
+namespace maps
+
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+
+    let m = Map.new<str, u64>()
+
+    m.insert("k1", 7)
+    m.insert("k2", 13)
+
+    std.sys.Stdio.write_out("map: $m\n")?
+
+    std.sys.Stdio.write_out("v1: ${m.lookup("k1") ?? 0}\n")?
+    std.sys.Stdio.write_out("v3: ${m.lookup("k3") ?? 0}\n")?
+
+    std.sys.Stdio.write_out("len: ${m.len()}\n")?
+    std.sys.Stdio.write_out("has: ${m.contains("k2")}\n")?
+
+    if m.get_view("k1") is .Some(n) {
+        std.sys.Stdio.write_out("view: $n\n")?
+    }
+
+    m.for_each { k, v =>
+        std.sys.Stdio.write_out("$k -> $v\n")?
+    }
+
+    for k in m.keys_view() {
+        std.sys.Stdio.write_out("key: $k\n")?
+    }
+
+    m.remove("k2")
+    std.sys.Stdio.write_out("map: $m\n")?
+    std.sys.Stdio.write_out("has: ${m.contains("k2")}\n")?
+}

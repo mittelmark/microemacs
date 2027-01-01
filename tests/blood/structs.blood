@@ -1,0 +1,39 @@
+// -!- Blood -!- 
+// https://bloodbyexample.com/structs
+// By Jakob Lorz | source | CC-BY-4.0 
+// Inspired by Go by Example (Mark McGranaghan under CC-BY-3.0)
+
+namespace structs
+
+@derive(Eq, Show)
+pub struct Person {
+    name: str
+    age: u64 = 0
+}
+
+fn Person.greet(p: Person) -> str {
+    "hi ${p.name}"
+}
+
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+
+    let bob = Person { name: "Bob", age: 20 }
+    std.sys.Stdio.write_out("$bob\n")?
+
+    let alice = Person { name: "Alice", age: 30 }
+    std.sys.Stdio.write_out("$alice\n")?
+
+    let fred = Person { name: "Fred" }
+    std.sys.Stdio.write_out("$fred\n")?
+
+    let s = Person { name: "Sean", age: 50 }
+    std.sys.Stdio.write_out("${s.name}\n")?
+
+    s.age = 51
+    std.sys.Stdio.write_out("$s\n")?
+
+    let q = Person { age: 52, ..s.clone() }
+    std.sys.Stdio.write_out("$q\n")?
+
+    std.sys.Stdio.write_out("${s.greet()}\n")?
+}
