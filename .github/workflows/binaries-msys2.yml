@@ -9,10 +9,8 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { sys: mingw32, runs-on: 'windows-latest', subsystem: msys }
           - { sys: mingw64, runs-on: 'windows-latest', subsystem: msys }
           - { sys: ucrt64, runs-on: 'windows-latest', subsystem: msys }
-          - { sys: mingw32, runs-on: 'windows-latest', subsystem: mingw }
           - { sys: mingw64, runs-on: 'windows-latest', subsystem: mingw }
           - { sys: ucrt64, runs-on: 'windows-latest', subsystem: mingw }
     name: ${{ matrix.subsystem }} ${{ matrix.sys }}
@@ -44,7 +42,6 @@ jobs:
       if: matrix.subsystem == 'mingw'
       run: |
          case "${{ matrix.sys }}" in
-           mingw32) PKGPFX="mingw-w64-i686" ;;
            mingw64) PKGPFX="mingw-w64-x86_64" ;;
            ucrt64)  PKGPFX="mingw-w64-ucrt-x86_64" ;;
            *)       echo "Unknown sys: ${{ matrix.sys }}"; exit 1 ;;
